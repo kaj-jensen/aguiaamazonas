@@ -26,3 +26,6 @@
 
 /* The first screen uses the same display font with only its required glyphs. */
 .brand strong,.hero h1,.hero-note span{font-family:'Playfair Display Intro',var(--display)}
+
+/* Keep the lodge shortcut readable at smaller desktop widths. */
+@media(min-width:901px) and (max-width:1200px){.site-header{padding-inline:24px}.site-header .desktop-nav{gap:16px;font-size:12px}.desktop-nav .language{padding-left:16px}.brand strong{font-size:21px}.brand small{letter-spacing:.1em}}

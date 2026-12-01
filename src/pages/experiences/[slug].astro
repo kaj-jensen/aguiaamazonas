@@ -1,6 +1,7 @@
 ---
 import '../../styles/tour-gallery.css';
 import '../../styles/tour-details.css';
+import LodgeDrone from '../../components/LodgeDrone.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { tours, type Tour } from '../../data/tours';
 import { getTourDetail } from '../../data/tourDetails';
@@ -73,6 +74,7 @@ const tourSchema = {
       </div>
     </div>
   </section>
+  {tour.lodgeDrone && <LodgeDrone portuguese={false} pageUrl={pageUrl} />}
   <section class="tour-introduction wrap">
     <div class="tour-introduction-copy"><p class="eyebrow">The full picture</p><h2>What this journey<br/>is really like.</h2>{detail.introduction.map((paragraph) => <p>{paragraph}</p>)}</div>
     <aside class="tour-fact-panel"><p class="eyebrow light">At a glance</p>{detail.facts.map((fact) => <div><span>{fact.label}</span><b>{fact.value}</b></div>)}</aside>

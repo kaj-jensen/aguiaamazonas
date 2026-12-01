@@ -1,0 +1,100 @@
+---
+interface Props { portuguese?: boolean; pageUrl: string }
+const { portuguese = false, pageUrl } = Astro.props;
+const title = portuguese ? 'Sítio Jardim Maravilha visto do alto' : 'Jardim Maravilha lodge from above';
+const description = portuguese
+  ? 'Vídeo de drone de 25 segundos enviado por Antonio, mostrando o Sítio Jardim Maravilha, a floresta ao redor e o igarapé junto à pousada.'
+  : 'A 25-second drone video supplied by Antonio, showing Jardim Maravilha lodge, the surrounding forest and the waterway beside the guesthouse.';
+const video = '/videos/jardim-maravilha-lodge-drone.mp4';
+const poster = '/images/jardim-maravilha/jardim-maravilha-drone-poster.webp';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  '@id': `${pageUrl}#lodge-video`, name: title, description,
+  thumbnailUrl: [new URL(poster, Astro.site).href],
+  contentUrl: new URL(video, Astro.site).href,
+  uploadDate: '2026-12-01T20:00:00-03:00', duration: 'PT25S',
+  inLanguage: 'zxx', isFamilyFriendly: true,
+  mainEntityOfPage: pageUrl,
+  publisher: { '@id': new URL('/#travel-agency', Astro.site).href },
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+<section class="lodge-drone wrap" aria-labelledby="lodge-drone-title">
+  <div class="lodge-drone-heading">
+    <div><p class="eyebrow">{portuguese ? 'Conheça a pousada' : 'Discover the lodge'}</p><h2 id="lodge-drone-title">{title}</h2></div>
+    <p>{description}</p>
+  </div>
+  <figure>
+    <video data-lodge-video data-preview="/videos/jardim-maravilha-lodge-preview.mp4" controls playsinline preload="none" poster={poster} width="1280" height="720" aria-label={title} aria-describedby="lodge-drone-caption">
+      <source src={video} type="video/mp4" />
+      <a href={video}>{portuguese ? 'Assistir ao vídeo do Jardim Maravilha' : 'Watch the Jardim Maravilha drone video'}</a>
+    </video>
+    <div class="lodge-video-actions" hidden>
+      <button type="button" data-full-video>{portuguese ? 'Assistir ao vídeo completo · 25 segundos' : 'Watch the full video · 25 seconds'}</button>
+      <button type="button" data-pause-preview data-play-label={portuguese ? 'Reproduzir prévia' : 'Play preview'} data-pause-label={portuguese ? 'Pausar prévia' : 'Pause preview'}>{portuguese ? 'Pausar prévia' : 'Pause preview'}</button>
+    </div>
+    <figcaption id="lodge-drone-caption">{portuguese ? 'Imagens aéreas enviadas por Antonio. Vídeo sem áudio: a câmera sobrevoa a pousada e revela a floresta e o igarapé ao redor.' : 'Aerial footage supplied by Antonio. Silent video: the camera flies over the lodge, revealing the surrounding forest and waterway.'}</figcaption>
+  </figure>
+</section>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-lodge-video]');
+  if (video) {
+    const actions = document.querySelector<HTMLElement>('.lodge-video-actions')!;
+    const full = actions.querySelector<HTMLButtonElement>('[data-full-video]')!;
+    const pause = actions.querySelector<HTMLButtonElement>('[data-pause-preview]')!;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    let preview = false;
+    let userPaused = false;
+    let fullRequested = false;
+    const allowed = () => !motion.matches && !connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType ?? '');
+    const updateLabel = () => { pause.textContent = video.paused ? pause.dataset.playLabel! : pause.dataset.pauseLabel!; };
+    const play = () => { void video.play().catch(() => { userPaused = true; updateLabel(); }); };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (fullRequested) return;
+      if (!entry.isIntersecting || document.hidden) { video.pause(); return; }
+      if (!allowed() || userPaused) return;
+      if (!preview) {
+        preview = true;
+        video.src = video.dataset.preview!;
+        video.muted = true;
+        video.loop = true;
+        video.controls = false;
+        actions.hidden = false;
+      }
+      play();
+    }, { threshold: 0.35 });
+    observer.observe(video);
+    video.addEventListener('play', updateLabel);
+    video.addEventListener('pause', updateLabel);
+    pause.addEventListener('click', () => {
+      userPaused = !video.paused;
+      if (userPaused) video.pause(); else play();
+    });
+    full.addEventListener('click', () => {
+      fullRequested = true;
+      observer.disconnect();
+      video.src = video.querySelector('source')!.src;
+      video.loop = false;
+      video.controls = true;
+      actions.hidden = true;
+      play();
+    });
+    motion.addEventListener('change', () => { if (motion.matches && preview && !fullRequested) { userPaused = true; video.pause(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && preview && !fullRequested) video.pause(); });
+  }
+</script>
+<style>
+  .lodge-drone { padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: 1rem; }
+  .lodge-drone-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: 1.5rem; }
+  h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; margin: 0; }
+  .lodge-drone-heading > p { line-height: 1.7; margin: 0; }
+  figure { margin: 0; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #142c24; border-radius: 0.5rem; }
+  .lodge-video-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+  .lodge-video-actions[hidden] { display: none; }
+  button { font: inherit; min-height: 44px; padding: 0.75rem 1.1rem; border: 1px solid currentColor; border-radius: 2rem; color: #142c24; background: transparent; cursor: pointer; }
+  button:first-child { color: white; background: #142c24; }
+  figcaption { font-size: 0.9375rem; line-height: 1.6; margin-top: 0.75rem; }
+  @media (max-width: 700px) { .lodge-drone-heading { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

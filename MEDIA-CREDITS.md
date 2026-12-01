@@ -38,3 +38,9 @@ This file records the source and intended role of externally licensed photograph
 - Wildlife imagery must not imply a guaranteed sighting.
 - Stock imagery must illustrate an activity genuinely offered by the corresponding tour.
 - Keep the photographer, source page and license recorded here even when attribution is not mandatory.
+
+## Jardim Maravilha drone media — 1 December 2026
+
+Antonio supplied `Jardim Maravilha Loge.JPG` (4000 × 2250) and `Jardim Maravilha Loge.MP4` (1920 × 1080, 25 seconds, no audio) for publication. Responsive WebP photographs (600, 1000 and 1600 pixels wide), a video-frame poster and a 1280 × 720 H.264 MP4 with fast-start playback are published under `/images/jardim-maravilha/` and `/videos/`. Camera metadata and telemetry are removed from the published derivatives. Original files remain in the owner's local Video folder. The video is featured on the three Jardim Maravilha stay pages in both languages; first website publication is 1 December 2026.
+
+An eight-second, silent 960 × 540 preview (approximately 740 KB) starts only when the video enters view, subject to motion and connection preferences. The complete video downloads when requested. Native playback remains available without JavaScript.

@@ -22,9 +22,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.6",
+    "@playwright/test": "1.65.1",
     "postcss": "8.5.29",
     "typescript": "5.9.3",
-    "@playwright/test": "1.65.1",
     "wrangler": "4.164.0"
+  },
+  "overrides": {
+    "ws": "8.23.0"
   }
 }

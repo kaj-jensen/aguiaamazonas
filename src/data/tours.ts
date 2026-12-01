@@ -23,6 +23,7 @@ export type Tour = {
   imageHeight?: number;
   imageAlt: string;
   ptImageAlt: string;
+  lodgeDrone?: boolean;
   gallery?: { src: string; alt: string; ptAlt: string }[];
   accent: string;
   highlights: string[];
@@ -105,9 +106,14 @@ export const tours: Tour[] = [
     ptSummary: 'Uma imersão compacta com passeios fluviais, conhecimento da floresta e a hospitalidade calorosa da Amazônia.',
     seoDescription: 'Two-day Amazon lodge experience from Manaus at Jardim Maravilha with river travel, sunrise wildlife watching, a jungle walk and local hospitality.',
     ptSeoDescription: 'Experiência de dois dias na Pousada Jardim Maravilha, saindo de Manaus, com passeios fluviais, fauna, caminhada e hospitalidade local.',
-    image: '/images/tours/amazon-canoe-wetland.webp',
-    imageAlt: 'Canoe moving through a quiet Amazon wetland on the Jardim Maravilha journey',
-    ptImageAlt: 'Canoa navegando por um igarapé tranquilo durante a jornada ao Jardim Maravilha',
+    lodgeDrone: true,
+    image: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-1600.webp',
+    imageSmall: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-600.webp',
+    imageMedium: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-1000.webp',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: 'Aerial view of Jardim Maravilha lodge in a forest clearing beside an Amazon waterway',
+    ptImageAlt: 'Vista aérea do Sítio Jardim Maravilha em uma clareira na floresta junto a um igarapé amazônico',
     gallery: [
       { src: '/images/gallery/jardim-maravilha/river-journey.webp', alt: 'Guests travelling by canoe through an Amazon waterway', ptAlt: 'Visitantes viajando de canoa por um igarapé amazônico' },
       { src: '/images/gallery/jardim-maravilha/forest-picnic.webp', alt: 'A relaxed forest picnic during the Jardim Maravilha journey', ptAlt: 'Piquenique descontraído na floresta durante a viagem ao Jardim Maravilha' },
@@ -148,9 +154,14 @@ export const tours: Tour[] = [
     ptSummary: 'Viva o ritmo da floresta em uma pousada acolhedora e descubra os rios, a fauna e a vida de Rio Preto da Eva.',
     seoDescription: 'Three-day Amazon jungle lodge tour from Manaus at Jardim Maravilha, with sunrise, forest walks, canoeing, piranha fishing and caiman spotting.',
     ptSeoDescription: 'Passeio de três dias em pousada amazônica saindo de Manaus, com nascer do sol, caminhada, canoagem, pesca de piranhas e jacarés.',
-    image: '/images/tours/jardim-maravilha-riverside.jpg',
-    imageAlt: 'Jardim Maravilha riverside lodge surrounded by the Amazon forest',
-    ptImageAlt: 'Pousada ribeirinha Jardim Maravilha cercada pela floresta amazônica',
+    lodgeDrone: true,
+    image: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-1600.webp',
+    imageSmall: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-600.webp',
+    imageMedium: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-1000.webp',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: 'Aerial view of Jardim Maravilha lodge in a forest clearing beside an Amazon waterway',
+    ptImageAlt: 'Vista aérea do Sítio Jardim Maravilha em uma clareira na floresta junto a um igarapé amazônico',
     gallery: [
       { src: '/images/gallery/jardim-maravilha/group-canoe.webp', alt: 'Guests exploring the Rio Preto da Eva region by canoe', ptAlt: 'Visitantes explorando a região de Rio Preto da Eva de canoa' },
       { src: '/images/gallery/jardim-maravilha/forest-waterfall.webp', alt: 'Guests cooling off at a forest waterfall', ptAlt: 'Visitantes se refrescando em uma cachoeira na floresta' },
@@ -193,9 +204,14 @@ export const tours: Tour[] = [
     ptSummary: 'Quatro dias de floresta, rios e vida comunitária, com fauna ao amanhecer, caminhada até cachoeira e acampamento opcional em redes.',
     seoDescription: 'Four-day Amazon lodge and forest journey from Manaus with Jardim Maravilha, wildlife outings, waterfall trekking and an optional hammock camp.',
     ptSeoDescription: 'Jornada de quatro dias na Amazônia saindo de Manaus, com pousada Jardim Maravilha, fauna, cachoeira e acampamento opcional em redes.',
-    image: '/images/tours/tupana-canoe.webp',
-    imageAlt: 'Traditional canoe travelling between dense trees in the flooded Amazon forest',
-    ptImageAlt: 'Canoa tradicional navegando entre árvores na floresta amazônica alagada',
+    lodgeDrone: true,
+    image: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-1600.webp',
+    imageSmall: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-600.webp',
+    imageMedium: '/images/jardim-maravilha/jardim-maravilha-lodge-aerial-1000.webp',
+    imageWidth: 1600,
+    imageHeight: 900,
+    imageAlt: 'Aerial view of Jardim Maravilha lodge in a forest clearing beside an Amazon waterway',
+    ptImageAlt: 'Vista aérea do Sítio Jardim Maravilha em uma clareira na floresta junto a um igarapé amazônico',
     gallery: [
       { src: '/images/gallery/jardim-maravilha/night-caiman.webp', alt: 'A small group observing a caiman with Antonio after dark', ptAlt: 'Pequeno grupo observando um jacaré com Antonio durante a noite' },
       { src: '/images/gallery/jardim-maravilha/palm-craft.webp', alt: 'Hands-on learning with materials gathered in the forest', ptAlt: 'Aprendizado prático com materiais coletados na floresta' },

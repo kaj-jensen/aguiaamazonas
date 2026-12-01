@@ -1,7 +1,8 @@
 ---
-interface Props { lang?: 'en' | 'pt-BR' }
-const { lang = 'en' } = Astro.props;
+interface Props { lang?: 'en' | 'pt-BR'; alternateEn?: string; alternatePt?: string }
+const { lang = 'en', alternateEn, alternatePt } = Astro.props;
 const isPt = lang === 'pt-BR';
+const languageHref = isPt ? (alternateEn ?? '/') : (alternatePt ?? '/pt/');
 ---
 <header class="site-header">
   <a class="brand" href={isPt ? '/pt/' : '/'} aria-label="Águia Amazonas home">
@@ -9,9 +10,10 @@ const isPt = lang === 'pt-BR';
   </a>
   <nav class="desktop-nav" aria-label="Primary navigation">
     <a href={isPt ? '/pt/#experiencias' : '/#experiences'}>{isPt ? 'Experiências' : 'Experiences'}</a>
+    <a href={isPt ? '/pt/pousada-jardim-maravilha/' : '/jardim-maravilha-lodge/'}>{isPt ? 'Pousada Jardim Maravilha' : 'Jardim Maravilha Lodge'}</a>
     <a href={isPt ? '/pt/guia-de-viagem-amazonia-brasileira/' : '/brazilian-amazon-travel-guide/'}>{isPt ? 'Guia da Amazônia' : 'Amazon guide'}</a>
     <a href={isPt ? '/pt/sobre/' : '/about/'}>{isPt ? 'Sobre Antonio' : 'Meet Antonio'}</a>
-    <a href={isPt ? '/' : '/pt/'} class="language">{isPt ? 'EN' : 'PT'}</a>
+    <a href={languageHref} class="language">{isPt ? 'EN' : 'PT'}</a>
     <a class="nav-cta" href="https://wa.me/5592994587173" target="_blank" rel="noreferrer">WhatsApp</a>
   </nav>
   <details class="mobile-nav">
@@ -21,9 +23,10 @@ const isPt = lang === 'pt-BR';
     </summary>
     <nav aria-label={isPt ? 'Navegação principal móvel' : 'Mobile primary navigation'}>
       <a href={isPt ? '/pt/#experiencias' : '/#experiences'}>{isPt ? 'Experiências' : 'Experiences'}</a>
+      <a href={isPt ? '/pt/pousada-jardim-maravilha/' : '/jardim-maravilha-lodge/'}>{isPt ? 'Pousada Jardim Maravilha' : 'Jardim Maravilha Lodge'}</a>
       <a href={isPt ? '/pt/guia-de-viagem-amazonia-brasileira/' : '/brazilian-amazon-travel-guide/'}>{isPt ? 'Guia da Amazônia' : 'Amazon guide'}</a>
       <a href={isPt ? '/pt/sobre/' : '/about/'}>{isPt ? 'Sobre Antonio' : 'Meet Antonio'}</a>
-      <a href={isPt ? '/' : '/pt/'}>{isPt ? 'English' : 'Português'}</a>
+      <a href={languageHref}>{isPt ? 'English' : 'Português'}</a>
       <a class="mobile-nav-contact" href="https://wa.me/5592994587173" target="_blank" rel="noreferrer">WhatsApp</a>
     </nav>
   </details>

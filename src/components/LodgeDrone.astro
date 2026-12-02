@@ -3,8 +3,8 @@ interface Props { portuguese?: boolean; pageUrl: string }
 const { portuguese = false, pageUrl } = Astro.props;
 const title = portuguese ? 'Sítio Jardim Maravilha visto do alto' : 'Jardim Maravilha lodge from above';
 const description = portuguese
-  ? 'Vídeo de drone de 25 segundos enviado por Antonio, mostrando o Sítio Jardim Maravilha, a floresta ao redor e o igarapé junto à pousada.'
-  : 'A 25-second drone video supplied by Antonio, showing Jardim Maravilha lodge, the surrounding forest and the waterway beside the guesthouse.';
+  ? 'Em uma clareira na floresta, junto ao igarapé, o Jardim Maravilha é uma base acolhedora para passeios de canoa, caminhadas e dias de descoberta na Amazônia com Antonio.'
+  : 'Set in a forest clearing beside the water, Jardim Maravilha is a welcoming base for canoe journeys, forest walks and days of discovery in the Amazon with Antonio.';
 const video = '/videos/jardim-maravilha-lodge-film.mp4';
 const poster = '/images/jardim-maravilha/jardim-maravilha-drone-poster.webp';
 const schema = {
@@ -29,7 +29,7 @@ const schema = {
       <source src={video} type="video/mp4" />
       <a href={video}>{portuguese ? 'Assistir ao vídeo do Jardim Maravilha' : 'Watch the Jardim Maravilha drone video'}</a>
     </video>
-    <figcaption id="lodge-drone-caption">{portuguese ? 'Imagens aéreas enviadas por Antonio. Vídeo sem áudio: a câmera sobrevoa a pousada e revela a floresta e o igarapé ao redor.' : 'Aerial footage supplied by Antonio. Silent video: the camera flies over the lodge, revealing the surrounding forest and waterway.'}</figcaption>
+    <figcaption id="lodge-drone-caption">{portuguese ? 'Jardim Maravilha: uma pousada familiar junto a um igarapé, cercada pela floresta amazônica na região de Rio Preto da Eva.' : 'Jardim Maravilha, a family lodge beside a winding Amazon waterway, surrounded by rainforest in the Rio Preto da Eva region.'}</figcaption>
   </figure>
 </section>
 <script>

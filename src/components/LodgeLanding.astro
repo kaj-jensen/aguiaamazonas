@@ -43,7 +43,7 @@ const schema = {
       <p class="eyebrow light">{pt ? 'As estadias de Antonio na floresta' : 'Antonio’s forest stays'}</p>
       <h1>{pt ? 'Sítio Jardim Maravilha.' : 'Jardim Maravilha Lodge.'}</h1>
       <p class="lodge-lead">{pt ? 'Entre o igarapé e a floresta, encontre o seu ritmo na Amazônia.' : 'Between the waterway and the forest, find your Amazon rhythm.'}</p>
-      <p>{pt ? 'Uma pousada simples na comunidade de São José, na região de Rio Preto da Eva. Explore com Antonio e volte a uma base acolhedora, cercada pela floresta.' : 'A simple lodge in the São José community, in the Rio Preto da Eva region. Explore with Antonio and return to a welcoming base surrounded by rainforest.'}</p>
+      <p>{pt ? 'Uma pousada familiar na comunidade de São José, na região de Rio Preto da Eva. Explore com Antonio e volte a uma base acolhedora, cercada pela floresta.' : 'A family lodge in the São José community, in the Rio Preto da Eva region. Explore with Antonio and return to a welcoming base surrounded by rainforest.'}</p>
       <a class="button pale" href="#packages">{pt ? 'Escolha sua estadia' : 'Find your lodge stay'}</a>
       <nav class="lodge-quick-packages" aria-label={pt ? 'Acesso rápido aos pacotes' : 'Quick access to lodge packages'}>{packages.map((tour, i) => <a href={tripPath(tour)}>{pt ? `${i + 2} dias` : `${i + 2} days`}<span>{pt ? `${i + 1} ${i === 0 ? 'noite' : 'noites'}` : `${i + 1} ${i === 0 ? 'night' : 'nights'}`}</span></a>)}</nav>
       <a class="lodge-film-link" href="#lodge-drone-title">{pt ? 'Veja a pousada do alto' : 'See the lodge from above'}</a>
@@ -62,7 +62,7 @@ const schema = {
   <div class="lodge-facts wrap" aria-label={pt ? 'Sobre a estadia' : 'About your stay'}>
     <p><b>{pt ? '2, 3 ou 4 dias' : '2, 3 or 4 days'}</b><span>{pt ? 'Escolha o seu tempo na floresta' : 'Choose your time in the forest'}</span></p>
     <p><b>{pt ? 'Saindo de Manaus' : 'From Manaus'}</b><span>{pt ? 'Planeje os traslados com Antonio' : 'Plan transfers with Antonio'}</span></p>
-    <p><b>{pt ? 'Chalés com banheiro' : 'Chalets with private bathrooms'}</b><span>{pt ? 'Uma base simples e acolhedora' : 'A simple, welcoming base'}</span></p>
+    <p><b>{pt ? 'Chalés com banheiro' : 'Chalets with private bathrooms'}</b><span>{pt ? 'Uma pousada familiar e acolhedora' : 'A welcoming family lodge'}</span></p>
   </div>
   <LodgeDrone portuguese={pt} pageUrl={pageUrl} />
   <section class="lodge-moments wrap" aria-labelledby="moments-title"><div class="lodge-section-heading"><p class="eyebrow">{pt ? 'Com Antonio na Amazônia' : 'Into the Amazon with Antonio'}</p><h2 id="moments-title">{pt ? 'Mais perto da floresta.' : 'Closer to the forest.'}</h2><p>{pt ? 'Fotografias compartilhadas por Antonio mostram os encontros e os pequenos detalhes das suas viagens na Amazônia.' : 'Photographs shared by Antonio offer a glimpse of the encounters and quiet details of his Amazon journeys.'}</p></div><div class="lodge-moments-grid">{galleryPhotos.map(photo => <figure><img src={`/images/jardim-maravilha/${photo.slug}-1000.webp`} srcset={`/images/jardim-maravilha/${photo.slug}-600.webp 600w, /images/jardim-maravilha/${photo.slug}-1000.webp 1000w`} sizes="(max-width: 900px) calc(100vw - 36px), 33vw" width="1000" height={photo.height} alt={pt ? photo.pt : photo.en} loading="lazy" decoding="async" /><figcaption>{pt ? photo.pt : photo.en}</figcaption></figure>)}</div></section>

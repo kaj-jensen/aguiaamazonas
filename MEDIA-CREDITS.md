@@ -56,3 +56,7 @@ A restrained AI-assisted photographic retouch of Antonio’s aerial photograph l
 ## Full-length lodge film — 1 December 2026
 
 The lodge landing page now plays the complete 25-second silent film when visible, with native pause and playback controls and manual playback for reduced-motion/data-saving visitors. `/videos/jardim-maravilha-lodge-film.mp4` is a new full-length 1280 × 720 H.264 encode with fast-start playback and no camera telemetry. There is no shortened-preview/full-film gate. Individual package pages no longer embed the video, keeping their itinerary and practical information prominent.
+
+## Cinematic package-card photographs — 1 December 2026
+
+The lodge landing page uses three AI-assisted editorial refinements of supplied photographs: the existing Jardim Maravilha river journey (replacing the tight selfie crop), `Amazon river.jpg`, and `Amazon waterfalls.jpg`. Refined lighting, colour, clarity and landscape framing give the cards a consistent visual treatment. Published responsive WebP files use the `jardim-package-*-cinematic-` prefix. Originals and previous derivatives are preserved; gallery and individual package-page media are unchanged. Source mapping, method and exact prompts: `docs/media/lodge-package-image-refinements.md`.

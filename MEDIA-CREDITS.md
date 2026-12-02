@@ -48,3 +48,7 @@ An eight-second, silent 960 × 540 preview (approximately 740 KB) starts only wh
 ## Additional Amazon photographs — 1 December 2026
 
 The owner supplied additional photographs in the local `Video` folder for the Jardim Maravilha page: `Amazon boat tour with Antonio.jpg`, `Amazon river.jpg`, `Amazon waterfalls.jpg`, `Amazon hammock overnight.jpg`, `Amazon giant tree.jpg`, and `Amazon tourguide Antonio.jpg`. WebP derivatives at 600 and 1000 pixels wide are stored under `/images/jardim-maravilha/`, with camera metadata removed. Captions describe the visible subjects as Antonio’s Amazon journeys; they do not assert that every photograph was taken at the lodge. The hammock night is identified as optional on the four-day package.
+
+## Lodge aerial retouch — 1 December 2026
+
+A restrained AI-assisted photographic retouch of Antonio’s aerial photograph lifts shadows, balances highlights and improves clarity. The owner’s original and previous derivatives remain preserved. The lodge introduction uses new responsive WebP derivatives with the `jardim-maravilha-lodge-aerial-retouched-` prefix; other pages and the drone video retain their original media. Method and exact edit prompt: `docs/media/lodge-aerial-retouch.md`.

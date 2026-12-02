@@ -1,7 +1,6 @@
 ---
 import '../../../styles/tour-gallery.css';
 import '../../../styles/tour-details.css';
-import LodgeDrone from '../../../components/LodgeDrone.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { tours, type Tour } from '../../../data/tours';
 import { getTourDetail } from '../../../data/tourDetails';
@@ -73,7 +72,6 @@ const tourSchema = {
       </div>
     </div>
   </section>
-  {tour.lodgeDrone && <LodgeDrone portuguese={true} pageUrl={pageUrl} />}
   <section class="tour-introduction wrap"><div class="tour-introduction-copy"><p class="eyebrow">A experiência completa</p><h2>Como esta viagem<br/>realmente acontece.</h2>{detail.ptIntroduction.map((paragraph) => <p>{paragraph}</p>)}</div><aside class="tour-fact-panel"><p class="eyebrow light">Visão geral</p>{detail.facts.map((fact) => <div><span>{fact.ptLabel}</span><b>{fact.ptValue}</b></div>)}</aside></section>
   <section class="tour-body wrap"><aside><p class="eyebrow">Momentos marcantes</p><ul>{tour.ptHighlights.map((item)=><li>{item}</li>)}</ul></aside><div class="itinerary"><p class="eyebrow">A experiência</p><h2>Uma jornada guiada<br/>pela floresta viva.</h2>{tour.ptItinerary.map((item)=><div class="itinerary-row"><b>{item.label}</b><p>{item.text}</p></div>)}</div></section>
   {tour.gallery && <section class="tour-gallery-section">

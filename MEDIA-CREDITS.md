@@ -60,3 +60,7 @@ The lodge landing page now plays the complete 25-second silent film when visible
 ## Cinematic package-card photographs — 1 December 2026
 
 The lodge landing page uses three AI-assisted editorial refinements of supplied photographs: the existing Jardim Maravilha river journey (replacing the tight selfie crop), `Amazon river.jpg`, and `Amazon waterfalls.jpg`. Refined lighting, colour, clarity and landscape framing give the cards a consistent visual treatment. Published responsive WebP files use the `jardim-package-*-cinematic-` prefix. Originals and previous derivatives are preserved; gallery and individual package-page media are unchanged. Source mapping, method and exact prompts: `docs/media/lodge-package-image-refinements.md`.
+
+## Cinematic lodge gallery — 1 December 2026
+
+The lodge landing-page gallery now matches the approved package-card treatment through AI-assisted editorial refinements of `Amazon tourguide Antonio.jpg`, `Amazon giant tree.jpg`, and `Amazon hammock overnight.jpg`. Warm natural highlights, richer greens, balanced contrast and clearer detail enhance the photographs. Original files and previous derivatives remain preserved. Responsive WebP derivatives use the `jardim-gallery-*-cinematic-` prefix; source mapping, method and exact prompts are recorded in `docs/media/lodge-gallery-image-refinements.md`.

@@ -79,3 +79,9 @@ The two-, three- and four-day lodge tours now reuse the existing `jardim-package
 ## Amazon Survival Experience cover — 14 December 2026
 
 `public/images/tours/amazon-survival-hammock-camp-{600,1000,1600}.webp` replaces the river panorama on the survival feature, catalogue entry and tour pages in both languages. It is an AI-assisted landscape reinterpretation of Antonio's supplied `Video/Amazon hammock overnight.jpg`, with warmer light and a wider composition showing the simple mosquito-netted hammock camp. It is an illustrative editorial image rather than an unaltered documentary photograph. The original and previous website assets remain preserved. Method and exact prompt: `docs/media/survival-cover-image.md`.
+
+## Complete package-image review — 14 December 2026
+
+All eight covers and 32 gallery photographs were reviewed for cross-package repetition, relevance and presentation. Each package has its own cover and gallery set. The cruise comparison now uses the same distinct package covers as the catalogue and tour pages. New 600px and 1000px responsive derivatives of the existing regional-boat and aerial-river assets preserve their source imagery.
+
+`public/images/tours/rio-negro-sunset-landscape-{600,1000,1400}.webp` is an AI-assisted editorial landscape refinement of the existing Jean Gc Rio Negro sunset photograph credited above. It brightens the reflections and makes the canoe and shoreline easier to read on cards; it is not an unaltered documentary photograph. The original remains preserved. Review findings, derivative paths, source and exact edit prompt: `docs/media/package-image-review-2026-12-14.md`.

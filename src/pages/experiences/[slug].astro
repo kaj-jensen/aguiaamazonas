@@ -21,8 +21,12 @@ What interests us most:
 Please help me plan the journey.`);
 const englishPath = `/experiences/${tour.slug}/`;
 const portuguesePath = `/pt/experiencias/${tour.ptSlug}/`;
-const imageSrcset = tour.imageSmall && tour.imageMedium
-  ? `${tour.imageSmall} 600w, ${tour.imageMedium} 1000w, ${tour.image} ${tour.imageWidth ?? 1400}w`
+const imageSrcset = tour.imageSmall
+  ? [
+      `${tour.imageSmall} 600w`,
+      tour.imageMedium && `${tour.imageMedium} 1000w`,
+      `${tour.image} ${tour.imageWidth ?? 1400}w`,
+    ].filter(Boolean).join(', ')
   : undefined;
 const pageUrl = new URL(englishPath, Astro.site).href;
 const tourSchema = {

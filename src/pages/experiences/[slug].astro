@@ -4,12 +4,14 @@ import '../../styles/tour-details.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { tours, type Tour } from '../../data/tours';
 import { getTourDetail } from '../../data/tourDetails';
-import { planningGuides } from '../../data/planningGuides';
+import { guidesForTour, planningLink } from '../../data/planningGuides';
 
 export function getStaticPaths() { return tours.map((tour) => ({ params: { slug: tour.slug }, props: { tour } })); }
 interface Props { tour: Tour }
 const { tour } = Astro.props;
 const detail = getTourDetail(tour.slug);
+const collection = tour.kind === 'cruise' ? 'cruises' : tour.kind === 'lodge' ? 'lodges' : null;
+const compare = collection && planningLink(collection, false);
 const message = encodeURIComponent(`Hello Antonio, I am interested in the ${tour.name}.
 
 My travel dates:
@@ -74,7 +76,9 @@ const tourSchema = {
     </div>
   </section>
   <section class="tour-introduction wrap">
-    <div class="tour-introduction-copy"><p class="eyebrow">The full picture</p><h2>What this journey<br/>is really like.</h2>{detail.introduction.map((paragraph) => <p>{paragraph}</p>)}</div>
+    <div class="tour-introduction-copy"><p class="eyebrow">The full picture</p><h2>What this journey<br/>is really like.</h2>{detail.introduction.map((paragraph) => <p>{paragraph}</p>)}
+      {compare && <a class="compare-tours" href={compare.href}>{compare.label} →</a>}
+    </div>
     <aside class="tour-fact-panel"><p class="eyebrow light">At a glance</p>{detail.facts.map((fact) => <div><span>{fact.label}</span><b>{fact.value}</b></div>)}</aside>
   </section>
   <section class="tour-body wrap">
@@ -88,5 +92,5 @@ const tourSchema = {
     </div>
   </section>}
   <section class="practical"><div class="wrap"><div class="practical-heading"><p class="eyebrow">Plan with confidence</p><h2>The useful details.</h2></div><div class="practical-list-grid"><div><p class="eyebrow">Included</p><ul>{tour.included.map((item)=><li>{item}</li>)}</ul></div><div><p class="eyebrow">Not included</p><ul>{detail.notIncluded.map((item)=><li>{item}</li>)}</ul></div><div><p class="eyebrow">What to bring</p><ul>{tour.bring.map((item)=><li>{item}</li>)}</ul></div></div><div class="practical-bottom"><div class="know-panel"><p class="eyebrow">Good to know</p><ul>{detail.goodToKnow.map((item)=><li>{item}</li>)}</ul></div><div class="book-panel"><p class="eyebrow light">Your next step</p><h2>Tell Antonio three things.</h2><p>Your dates, the number of travellers and what interests you most. Antonio will help shape the right route for the season and your group.</p><ol class="booking-prompts"><li><b>01</b> Travel dates</li><li><b>02</b> Group size</li><li><b>03</b> Interests</li></ol><a class="button pale" href={`https://wa.me/5592994587173?text=${message}`} target="_blank" rel="noreferrer">Check availability on WhatsApp</a><a href="mailto:atnguide@hotmail.com" class="email-link">or email Antonio</a></div></div></div></section>
-  <nav class="tour-planning-links wrap" aria-label="Amazon tour planning guides"><p class="eyebrow">Plan your Amazon visit</p>{planningGuides.map((guide) => <a href={`/guide/${guide.slug}/`}>{guide.title}<span>→</span></a>)}</nav>
+  <nav class="tour-planning-links wrap" aria-label="Amazon tour planning guides"><p class="eyebrow">Plan your Amazon visit</p>{guidesForTour(tour.slug).map((guide) => <a href={`/guide/${guide.slug}/`}>{guide.title}<span>→</span></a>)}</nav>
 </BaseLayout>

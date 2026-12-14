@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTour } from '../data/tours';
+import { planningLink } from '../data/planningGuides';
+import CruiseRoute from './CruiseRoute.astro';
+interface Props { portuguese?: boolean }
+const { portuguese: pt = false } = Astro.props;
+const enPath = '/amazon-river-cruises-from-manaus/';
+const ptPath = '/pt/cruzeiros-na-amazonia-saindo-de-manaus/';
+const language = pt ? 'pt-BR' : 'en';
+const title = pt ? 'Cruzeiros na Amazônia saindo de Manaus' : 'Amazon River Cruises from Manaus';
+const description = pt
+  ? 'Compare cruzeiros de 3 e 4 dias pelo Rio Negro com Antonio. Veja o barco, as opções de pernoite e o que muda ao ir até Anavilhanas.'
+  : 'Compare 3 and 4-day Amazon river cruises from Manaus with Antonio. See the boats, sleeping arrangements and routes along the Rio Negro to Anavilhanas.';
+const routes = [getTour('amazon-cruise-3-days-2-nights')!, getTour('amazon-cruise-4-days-3-nights')!];
+const [short, long] = routes;
+const links = routes.map(t => pt ? '/pt/experiencias/' + t.ptSlug + '/' : '/experiences/' + t.slug + '/');
+const picks = pt ? [
+  ['Para quem gosta de caminhar', 'No segundo dia, atravesse o Rio Negro após o café para passar o dia na mata, almoçar no acampamento e voltar ao barco no fim da tarde.', 'Duas noites em rede no convés coberto.'],
+  ['Para quem quer remar entre ilhas', 'Faça duas caminhadas em ambientes diferentes. Na tarde do terceiro dia, entre de canoa pelos canais de Anavilhanas e acorde no dia seguinte para observar a fauna.', 'Três noites em rede ou cabine, conforme o barco.']
+] : [
+  ['For a full day on foot', 'Cross the Rio Negro after breakfast on day two. Spend the day walking in the forest, stop for lunch at camp and return to the boat late in the afternoon.', 'Two nights in a hammock on the covered deck.'],
+  ['For canoeing among the islands', 'Walk in two different forest habitats. On the third afternoon, take a canoe into the channels of Anavilhanas and wake early for a final wildlife outing the next morning.', 'Three nights in a hammock or cabin, depending on the boat.']
+];
+const questions = pt ? [
+  ['Qual é a melhor época para navegar?', 'Na cheia, em geral em maio e junho, a canoa pode entrar no igapó. Na vazante aparecem margens e trilhas. O nível varia de ano para ano. Pergunte a Antonio quais canais estão acessíveis nas suas datas.'],
+  ['Posso viajar sozinho ou em casal?', 'Os grupos costumam ter de quatro a oito viajantes. Envie suas datas e o número de pessoas para saber se há saída compatível e qual é o mínimo para confirmá-la.'],
+  ['Como são as noites no barco?', 'No roteiro de três dias, planeje dormir em rede. No de quatro dias, confirme a embarcação se precisar de cabine. Em ambos os barcos, os banheiros e chuveiros são compartilhados.'],
+  ['O que está incluído?', 'Os dois roteiros incluem hospedagem a bordo, refeições, água, acompanhamento de Antonio e as atividades do programa. Confirme o traslado e o ponto de embarque. Refrigerantes, bebidas alcoólicas e seguro de viagem ficam por conta do viajante.'],
+  ['Que voos posso reservar?', 'As saídas variam. Confirme o dia do embarque antes de reservar os voos. Planeje chegar a Manaus na véspera e deixe uma margem após o retorno previsto para as 17h do último dia.']
+] : [
+  ['When is the best time to go?', 'High water, often in May and June, can open canoe routes through flooded forest. Falling water exposes banks and walking trails. Ask Antonio which channels are accessible for your dates, as river levels vary each year.'],
+  ['Can I join on my own or as a couple?', 'Groups usually have four to eight travellers. Send your dates and party size to check for a matching departure and the minimum group size needed to confirm it.'],
+  ['What is it like to sleep on board?', 'Plan on a hammock for the three-day itinerary. If you need a cabin on the four-day route, confirm the assigned boat before booking. Both have shared toilets and showers.'],
+  ['What is included?', 'Both trips cover accommodation on board, meals, water, Antonio as your guide and the activities on the itinerary. Confirm pickup and transfers for your trip. Soft drinks, alcohol and personal travel insurance are extra.'],
+  ['When should I book flights?', 'Departure dates vary. Check your sailing before buying flights. Plan to arrive in Manaus the previous day and allow a buffer after the expected return around 17:00 on the last day.']
+];
+const message = pt ? 'Olá Antonio, estou comparando os cruzeiros de 3 e 4 dias. Quais saídas estão disponíveis? Datas da viagem e número de pessoas: ' : 'Hello Antonio, I am comparing the 3 and 4-day cruises. Which departures are available? Travel dates and number of travellers: ';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, inLanguage: language,
+  url: new URL(pt ? ptPath : enPath, Astro.site).href,
+  mainEntity: { '@type': 'ItemList', numberOfItems: routes.length, itemListElement: routes.map((tour,i) => ({
+    '@type': 'ListItem', position: i + 1, name: pt ? tour.ptSeoTitle : tour.seoTitle, url: new URL(links[i], Astro.site).href
+  })) }
+};
+---
+<BaseLayout title={title} description={description} image={short.image} imageAlt={pt ? short.ptImageAlt : short.imageAlt} alternateEn={enPath} alternatePt={ptPath} lang={language}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}></script>
+  <header class="sailing">
+    <div>
+      <p class="eyebrow light">{pt ? 'Rio Negro · 3 ou 4 dias' : 'Rio Negro · 3 or 4 days'}</p>
+      <h1>{pt ? 'Cruzeiros na Amazônia' : 'Amazon River Cruises'} <em>{pt ? 'saindo de Manaus' : 'from Manaus'}</em></h1>
+      <p>{pt ? 'Durma a bordo de um barco regional e explore o Rio Negro com Antonio. Compare três dias no Rio Negro com quatro dias até Anavilhanas.' : 'Sleep on a traditional riverboat and explore the Rio Negro with Antonio. Choose three days on the river or four days with a canoe trip in Anavilhanas.'}</p>
+      <a class="button primary" href="#routes">{pt ? 'Comparar os roteiros' : 'Compare the cruises'} ↓</a>
+    </div>
+    <img src={short.image} alt={pt ? short.ptImageAlt : short.imageAlt} fetchpriority="high" />
+  </header>
+  <div class="logbook">
+    <dl class="wrap">
+      {(pt ? [['Embarque','Manaus · 8h'],['Grupo habitual','4 a 8 pessoas'],['Retorno previsto','Por volta das 17h'],['Guia','Português e inglês']] :
+       [['Departure','Manaus · 08:00'],['Typical group','4–8 travellers'],['Expected return','Around 17:00'],['Guide','English & Portuguese']]).map(([key,value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+    </dl>
+  </div>
+  <section class="wrap compare" id="routes">
+    <p class="eyebrow">{pt ? 'Do Encontro das Águas ao Rio Negro' : 'From the Meeting of the Waters to the Rio Negro'}</p>
+    <h2>{pt ? 'O que muda com um dia a mais?' : 'What does the extra day add?'}</h2>
+    <p>{pt ? 'Os dois cruzeiros começam pelo Encontro das Águas e pelo Lago Janauari. No terceiro dia, um barco volta a Manaus e o outro segue para o arquipélago de Anavilhanas.' : 'Both cruises begin at the Meeting of the Waters and Lake Janauari. On day three, one boat returns to Manaus while the other heads into the Anavilhanas archipelago.'}</p>
+    <div class="routes">
+      {routes.map((tour,i) => {
+        const photo = tour.gallery![i === 0 ? 1 : 0];
+        return <article>
+          <figure>
+            <img src={photo.src} alt={pt ? photo.ptAlt : photo.alt} loading="lazy" />
+            <figcaption>{pt ? tour.ptDuration : tour.duration}</figcaption>
+          </figure>
+          <div class="choice">
+            <p class="eyebrow">{picks[i][0]}</p>
+            <h3>{i === 0 ? 'Rio Negro' : 'Anavilhanas'}</h3>
+            <p>{picks[i][1]}</p>
+            <strong>{picks[i][2]}</strong>
+            <CruiseRoute extended={i===1} pt={pt} />
+            <a class="button primary" href={links[i]}>{pt ? 'Ver cruzeiro de ' + (3+i) + ' dias' : 'View ' + (3+i) + '-day cruise'} →</a>
+          </div>
+        </article>
+      })}
+    </div>
+  </section>
+  <section class="questions wrap">
+    <div>
+      <p class="eyebrow">{pt ? 'Vida a bordo' : 'Life on board'}</p>
+      <h2>{pt ? 'Antes de embarcar' : 'Before you sail'}</h2>
+      <img src={long.image} alt={pt ? long.ptImageAlt : long.imageAlt} loading="lazy" />
+    </div>
+    <div>{questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <a class="button primary" href={'https://wa.me/5592994587173?text=' + encodeURIComponent(message)} target="_blank" rel="noreferrer">{pt ? 'Consultar saídas com Antonio' : 'Ask Antonio about departures'}</a>
+      <a class="lodge" href={pt ? '/pt/pousada-jardim-maravilha/' : '/jardim-maravilha-lodge/'}>{pt ? 'Prefere dormir em terra? Conheça a Pousada Jardim Maravilha' : 'Prefer to sleep on land? Explore Jardim Maravilha Lodge'} →</a>
+    </div>
+  </section>
+  <nav class="reading wrap" aria-label={pt ? 'Guias de cruzeiros' : 'Cruise guides'}>
+    <p class="eyebrow">{pt ? 'Planeje sua viagem' : 'Plan your trip'}</p>
+    {['three-day-rio-negro-cruise-guide', 'visit-anavilhanas-national-park-from-manaus', 'amazon-river-cruise-or-jungle-lodge', 'amazon-tour-costs-from-manaus'].map(key => {
+      const link = planningLink(key, pt);
+      return <a href={link.href}>{link.label} →</a>;
+    })}
+  </nav>
+</BaseLayout>
+<style>
+  .sailing,.routes,.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sailing{background:var(--forest);color:white}
+  .sailing>div{padding:clamp(48px,6.2vw,108px) 5vw;align-self:center}
+  .sailing img{width:100%;height:100%;min-height:0;object-fit:cover}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-.038em;line-height:1.04;text-wrap:balance}
+  h1{font-size:clamp(46px,5.4vw,95px);margin-bottom:24px}
+  h1 em{display:block;color:var(--sun)}
+  .sailing p:not(.eyebrow){max-width:51ch;color:#e0ede9;font-size:18px;margin-bottom:28px}
+  .logbook{background:var(--sand)}
+  dl{display:grid;grid-template-columns:repeat(4,1fr);margin-block:0;padding-block:29px;gap:18px}
+  dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--canopy);font-weight:700}
+  dd{margin:4px 0 0;font-weight:600}
+  .compare,.questions{padding-block:clamp(48px,6vw,96px)}
+  h2{font-size:clamp(36px,4.3vw,68px);margin-bottom:22px}
+  .compare>p:not(.eyebrow){max-width:70ch;font-size:18px}
+  .routes{gap:26px;margin-top:40px}
+  article,.choice{display:flex;flex-direction:column;background:var(--sand)}
+  figure{position:relative;margin:0}
+  figure img,.questions img{width:100%;aspect-ratio:1.9;object-fit:cover}
+  figcaption{position:absolute;left:0;bottom:0;background:var(--forest);color:white;padding:10px 22px;font-weight:600}
+  .choice{padding:clamp(20px,3vw,44px);align-items:flex-start;flex:1}
+  h3{font-size:clamp(32px,3.5vw,56px);margin-bottom:18px}
+  .choice strong{margin-bottom:25px}
+  .reading{padding-bottom:84px}
+  .reading a{display:block;border-top:1px solid #c2cabc;padding:16px 0;font:600 clamp(20px,2vw,28px)/1.3 var(--display)}
+  .reading a:hover{color:var(--canopy)}
+  .questions{gap:6vw;border-top:1px solid #c2cabc}
+  details{border-bottom:1px solid #c2cabc}
+  summary{font-size:18px;font-weight:600;cursor:pointer;padding:18px 0}
+  details p,.choice p:not(.eyebrow),.compare>p:not(.eyebrow){color:#40594f}
+  .questions .button,.lodge{margin-top:24px}
+  .lodge{display:block;color:var(--canopy);text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:900px){
+    .sailing,.routes,.questions{grid-template-columns:1fr}
+    .sailing img{height:clamp(220px,54vw,400px)}
+    dl{grid-template-columns:1fr 1fr;font-size:14px}
+    .questions img{display:none}
+    .sailing>div{padding:48px 6vw}
+    h1{font-size:clamp(38px,10vw,65px)}
+  }
+</style>

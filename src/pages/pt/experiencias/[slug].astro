@@ -4,11 +4,13 @@ import '../../../styles/tour-details.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { tours, type Tour } from '../../../data/tours';
 import { getTourDetail } from '../../../data/tourDetails';
-import { planningGuides } from '../../../data/planningGuides';
+import { guidesForTour, planningLink } from '../../../data/planningGuides';
 export function getStaticPaths(){return tours.map((tour)=>({params:{slug:tour.ptSlug},props:{tour}}));}
 interface Props { tour: Tour }
 const { tour } = Astro.props;
 const detail = getTourDetail(tour.slug);
+const collection = tour.kind === 'cruise' ? 'cruises' : tour.kind === 'lodge' ? 'lodges' : null;
+const compare = collection && planningLink(collection, true);
 const message = encodeURIComponent(`Olá Antonio, tenho interesse em ${tour.ptName}.
 
 Datas da viagem:
@@ -72,7 +74,10 @@ const tourSchema = {
       </div>
     </div>
   </section>
-  <section class="tour-introduction wrap"><div class="tour-introduction-copy"><p class="eyebrow">A experiência completa</p><h2>Como esta viagem<br/>realmente acontece.</h2>{detail.ptIntroduction.map((paragraph) => <p>{paragraph}</p>)}</div><aside class="tour-fact-panel"><p class="eyebrow light">Visão geral</p>{detail.facts.map((fact) => <div><span>{fact.ptLabel}</span><b>{fact.ptValue}</b></div>)}</aside></section>
+  <section class="tour-introduction wrap"><div class="tour-introduction-copy"><p class="eyebrow">A experiência completa</p><h2>Como esta viagem<br/>realmente acontece.</h2>{detail.ptIntroduction.map((paragraph) => <p>{paragraph}</p>)}
+      {compare && <a class="compare-tours" href={compare.href}>{compare.label} →</a>}
+    </div>
+    <aside class="tour-fact-panel"><p class="eyebrow light">Visão geral</p>{detail.facts.map((fact) => <div><span>{fact.ptLabel}</span><b>{fact.ptValue}</b></div>)}</aside></section>
   <section class="tour-body wrap"><aside><p class="eyebrow">Momentos marcantes</p><ul>{tour.ptHighlights.map((item)=><li>{item}</li>)}</ul></aside><div class="itinerary"><p class="eyebrow">A experiência</p><h2>Uma jornada guiada<br/>pela floresta viva.</h2>{tour.ptItinerary.map((item)=><div class="itinerary-row"><b>{item.label}</b><p>{item.text}</p></div>)}</div></section>
   {tour.gallery && <section class="tour-gallery-section">
     <div class="wrap">
@@ -81,5 +86,5 @@ const tourSchema = {
     </div>
   </section>}
   <section class="practical"><div class="wrap"><div class="practical-heading"><p class="eyebrow">Planeje com confiança</p><h2>Informações úteis.</h2></div><div class="practical-list-grid"><div><p class="eyebrow">Incluído</p><ul>{tour.ptIncluded.map((item)=><li>{item}</li>)}</ul></div><div><p class="eyebrow">Não incluído</p><ul>{detail.ptNotIncluded.map((item)=><li>{item}</li>)}</ul></div><div><p class="eyebrow">O que levar</p><ul>{tour.ptBring.map((item)=><li>{item}</li>)}</ul></div></div><div class="practical-bottom"><div class="know-panel"><p class="eyebrow">Bom saber</p><ul>{detail.ptGoodToKnow.map((item)=><li>{item}</li>)}</ul></div><div class="book-panel"><p class="eyebrow light">Próximo passo</p><h2>Conte três coisas ao Antonio.</h2><p>Suas datas, o número de viajantes e o que mais interessa ao grupo. Antonio ajudará a definir o roteiro certo para a estação e para vocês.</p><ol class="booking-prompts"><li><b>01</b> Datas</li><li><b>02</b> Tamanho do grupo</li><li><b>03</b> Interesses</li></ol><a class="button pale" href={`https://wa.me/5592994587173?text=${message}`} target="_blank" rel="noreferrer">Consultar pelo WhatsApp</a><a href="mailto:atnguide@hotmail.com" class="email-link">ou envie um e-mail</a></div></div></div></section>
-  <nav class="tour-planning-links wrap" aria-label="Guias para planejar a viagem à Amazônia"><p class="eyebrow">Planeje sua visita à Amazônia</p>{planningGuides.map((guide) => <a href={`/pt/guia/${guide.ptSlug}/`}>{guide.ptTitle}<span>→</span></a>)}</nav>
+  <nav class="tour-planning-links wrap" aria-label="Guias para planejar a viagem à Amazônia"><p class="eyebrow">Planeje sua visita à Amazônia</p>{guidesForTour(tour.slug).map((guide) => <a href={`/pt/guia/${guide.ptSlug}/`}>{guide.ptTitle}<span>→</span></a>)}</nav>
 </BaseLayout>

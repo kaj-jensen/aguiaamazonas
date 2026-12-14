@@ -23,7 +23,11 @@ const paceBand = (slug: string) => {
 <section class="experience-section" id={isPt ? 'experiencias' : 'experiences'}>
   <div class="section-head catalogue-head wrap">
     <div><p class="eyebrow">{isPt ? 'Escolha sua experiência' : 'Choose your experience'}</p><h2>{isPt ? 'Encontre sua viagem pela Amazônia.' : 'Find your Amazon journey.'}</h2></div>
-    <p>{isPt ? 'Compare passeios de um dia, pousadas, cruzeiros e expedições.' : 'Compare day tours, lodge stays, cruises and expeditions.'}</p>
+    <p>{isPt ? 'Compare passeios e expedições ou escolha entre ' : 'Compare day trips and expeditions, or explore '}
+      <a class="collection-link" href={isPt ? '/pt/pousada-jardim-maravilha/' : '/jardim-maravilha-lodge/'}>{isPt ? 'estadias no Jardim Maravilha' : 'Jardim Maravilha lodge stays'}</a>
+      {isPt ? ' e ' : ' and '}
+      <a class="collection-link" href={isPt ? '/pt/cruzeiros-na-amazonia-saindo-de-manaus/' : '/amazon-river-cruises-from-manaus/'}>{isPt ? 'cruzeiros pelo Rio Negro' : 'Rio Negro cruises'}</a>.
+    </p>
   </div>
 
   {coreTour && (

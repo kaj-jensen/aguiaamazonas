@@ -14,6 +14,11 @@ const description = pt
   : 'Compare 3 and 4-day Amazon river cruises from Manaus with Antonio. See the boats, sleeping arrangements and routes along the Rio Negro to Anavilhanas.';
 const routes = [getTour('amazon-cruise-3-days-2-nights')!, getTour('amazon-cruise-4-days-3-nights')!];
 const [short, long] = routes;
+const imageSrcset = (tour: typeof short) => [
+  tour.imageSmall && `${tour.imageSmall} 600w`,
+  tour.imageMedium && `${tour.imageMedium} 1000w`,
+  `${tour.image} ${tour.imageWidth ?? 1400}w`,
+].filter(Boolean).join(', ');
 const links = routes.map(t => pt ? '/pt/experiencias/' + t.ptSlug + '/' : '/experiences/' + t.slug + '/');
 const picks = pt ? [
   ['Para quem gosta de caminhar', 'No segundo dia, atravesse o Rio Negro após o café para passar o dia na mata, almoçar no acampamento e voltar ao barco no fim da tarde.', 'Duas noites em rede no convés coberto.'],
@@ -53,7 +58,7 @@ const schema = {
       <p>{pt ? 'Durma a bordo de um barco regional e explore o Rio Negro com Antonio. Compare três dias no Rio Negro com quatro dias até Anavilhanas.' : 'Sleep on a traditional riverboat and explore the Rio Negro with Antonio. Choose three days on the river or four days with a canoe trip in Anavilhanas.'}</p>
       <a class="button primary" href="#routes">{pt ? 'Comparar os roteiros' : 'Compare the cruises'} ↓</a>
     </div>
-    <img src={short.image} alt={pt ? short.ptImageAlt : short.imageAlt} fetchpriority="high" />
+    <img src={short.image} srcset={imageSrcset(short)} sizes="(max-width: 900px) 100vw, 50vw" width={short.imageWidth} height={short.imageHeight} alt={pt ? short.ptImageAlt : short.imageAlt} fetchpriority="high" />
   </header>
   <div class="logbook">
     <dl class="wrap">
@@ -67,10 +72,9 @@ const schema = {
     <p>{pt ? 'Os dois cruzeiros começam pelo Encontro das Águas e pelo Lago Janauari. No terceiro dia, um barco volta a Manaus e o outro segue para o arquipélago de Anavilhanas.' : 'Both cruises begin at the Meeting of the Waters and Lake Janauari. On day three, one boat returns to Manaus while the other heads into the Anavilhanas archipelago.'}</p>
     <div class="routes">
       {routes.map((tour,i) => {
-        const photo = tour.gallery![i === 0 ? 1 : 0];
         return <article>
           <figure>
-            <img src={photo.src} alt={pt ? photo.ptAlt : photo.alt} loading="lazy" />
+            <img src={tour.image} srcset={imageSrcset(tour)} sizes="(max-width: 900px) calc(100vw - 36px), 50vw" width={tour.imageWidth} height={tour.imageHeight} alt={pt ? tour.ptImageAlt : tour.imageAlt} loading="lazy" decoding="async" />
             <figcaption>{pt ? tour.ptDuration : tour.duration}</figcaption>
           </figure>
           <div class="choice">
@@ -89,7 +93,7 @@ const schema = {
     <div>
       <p class="eyebrow">{pt ? 'Vida a bordo' : 'Life on board'}</p>
       <h2>{pt ? 'Antes de embarcar' : 'Before you sail'}</h2>
-      <img src={long.image} alt={pt ? long.ptImageAlt : long.imageAlt} loading="lazy" />
+      <img src={long.image} srcset={imageSrcset(long)} sizes="(max-width: 900px) calc(100vw - 36px), 50vw" width={long.imageWidth} height={long.imageHeight} alt={pt ? long.ptImageAlt : long.imageAlt} loading="lazy" decoding="async" />
     </div>
     <div>{questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
       <a class="button primary" href={'https://wa.me/5592994587173?text=' + encodeURIComponent(message)} target="_blank" rel="noreferrer">{pt ? 'Consultar saídas com Antonio' : 'Ask Antonio about departures'}</a>
@@ -123,7 +127,7 @@ const schema = {
   .routes{gap:26px;margin-top:40px}
   article,.choice{display:flex;flex-direction:column;background:var(--sand)}
   figure{position:relative;margin:0}
-  figure img,.questions img{width:100%;aspect-ratio:1.9;object-fit:cover}
+  figure img,.questions img{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover}
   figcaption{position:absolute;left:0;bottom:0;background:var(--forest);color:white;padding:10px 22px;font-weight:600}
   .choice{padding:clamp(20px,3vw,44px);align-items:flex-start;flex:1}
   h3{font-size:clamp(32px,3.5vw,56px);margin-bottom:18px}

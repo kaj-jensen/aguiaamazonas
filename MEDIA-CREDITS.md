@@ -75,3 +75,7 @@ The English and Portuguese travel guides use two illustrative images in the day 
 ## Distinct lodge-package covers — 14 December 2026
 
 The two-, three- and four-day lodge tours now reuse the existing `jardim-package-{boat,river,waterfall}-cinematic-{600,1000}.webp` photographs respectively across the homepage cards and individual tour pages in both languages. Each stay has its own cover, consistent with the lodge landing-page packages. Sources and editorial refinements are recorded in `docs/media/lodge-package-image-refinements.md`.
+
+## Amazon Survival Experience cover — 14 December 2026
+
+`public/images/tours/amazon-survival-hammock-camp-{600,1000,1600}.webp` replaces the river panorama on the survival feature, catalogue entry and tour pages in both languages. It is an AI-assisted landscape reinterpretation of Antonio's supplied `Video/Amazon hammock overnight.jpg`, with warmer light and a wider composition showing the simple mosquito-netted hammock camp. It is an illustrative editorial image rather than an unaltered documentary photograph. The original and previous website assets remain preserved. Method and exact prompt: `docs/media/survival-cover-image.md`.

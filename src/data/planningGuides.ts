@@ -1,3 +1,6 @@
+import { journeyGuides } from './journeyGuides';
+import { getTour } from './tours';
+
 export type PlanningGuide = {
   slug: string;
   ptSlug: string;
@@ -12,6 +15,8 @@ export type PlanningGuide = {
   sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
   ptSections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
   relatedTourSlugs: string[];
+  photo: [tourSlug: string, galleryIndex: number];
+  links: string[][];
 };
 
 export const planningGuides: PlanningGuide[] = [
@@ -37,6 +42,8 @@ export const planningGuides: PlanningGuide[] = [
       { heading: 'Escolha pela experiência, não por promessas de animais', paragraphs: ['A fauna está presente o ano inteiro, mas nenhum guia responsável garante uma espécie. Amanhecer, entardecer, habitat, nível da água e paciência importam mais que uma promessa comercial.', 'Conte ao Antonio o que mais deseja viver — canoagem, caminhada, fotografia, conforto em família ou floresta remota — e ele indicará uma rota adequada à estação.'] },
     ],
     relatedTourSlugs: ['full-day-tour-from-manaus', '3-days-2-nights-at-rio-preto-da-eva-lodge', 'amazon-cruise-4-days-3-nights'],
+    photo: ['3-days-2-nights-at-rio-preto-da-eva-lodge', 0],
+    links: [['cruises'], ['4-days-3-nights-at-jardim-maravilha-lodge'], ['lodges']],
   },
   {
     slug: 'how-many-days-amazon-tour-manaus',
@@ -60,6 +67,8 @@ export const planningGuides: PlanningGuide[] = [
       { heading: 'Seis a oito dias: alcance áreas realmente remotas', paragraphs: ['Expedições longas são para quem valoriza isolamento mais do que uma lista fixa. Chegar ao Parque Nacional do Jaú exige estrada, navegação, diferentes acampamentos e adaptação às condições.', 'Reserve uma noite de margem em Manaus antes e depois. Clima, autorizações e nível dos rios pedem flexibilidade.'] },
     ],
     relatedTourSlugs: ['full-day-tour-from-manaus', '3-days-2-nights-at-rio-preto-da-eva-lodge', 'amazon-safari-6-to-8-days'],
+    photo: ['4-days-3-nights-at-jardim-maravilha-lodge', 2],
+    links: [['full-day-tour-from-manaus'], ['lodges', 'cruises'], ['amazon-safari-6-to-8-days']],
   },
   {
     slug: 'what-to-pack-amazon-jungle-tour',
@@ -83,6 +92,8 @@ export const planningGuides: PlanningGuide[] = [
       { heading: 'Equipamentos pequenos que valem o espaço', paragraphs: ['Lanterna de cabeça deixa as mãos livres. Bateria externa, saco impermeável, binóculos e pequenos organizadores são muito úteis. Proteja câmera e celular da chuva e condensação.', 'Evite objetos de valor desnecessários. Bolsas flexíveis funcionam melhor que malas rígidas em canoas; a bagagem maior pode ficar em Manaus.'] },
     ],
     relatedTourSlugs: ['2-day-amazon-experience-at-jardim-maravilha-guesthouse', 'amazon-jungle-survival-experience', 'amazon-cruise-3-days-2-nights'],
+    photo: ['amazon-jungle-survival-experience', 1],
+    links: [['full-day-tour-from-manaus'], ['lodges'], ['amazon-jungle-survival-experience', 'cruises']],
   },
   {
     slug: 'private-amazon-tour-english-speaking-guide-manaus',
@@ -106,7 +117,40 @@ export const planningGuides: PlanningGuide[] = [
       { heading: 'Como pedir a viagem certa', paragraphs: ['Envie ao Antonio suas datas, número de viajantes, idades quando relevante, duração desejada e principais interesses. Informe confiança na água, alimentação, mobilidade e expectativas de hospedagem.', 'Você receberá uma proposta adequada ao grupo e à estação — não uma promessa de que animais selvagens ou clima seguirão um horário.'] },
     ],
     relatedTourSlugs: ['full-day-tour-from-manaus', '4-days-3-nights-at-jardim-maravilha-lodge', 'amazon-safari-6-to-8-days'],
+    photo: ['full-day-tour-from-manaus', 2],
+    links: [['full-day-tour-from-manaus'], ['lodges', 'amazon-jungle-survival-experience'], ['cruises']],
   },
+  ...journeyGuides,
 ];
 
 export const getPlanningGuide = (slug: string, isPt = false) => planningGuides.find((guide) => isPt ? guide.ptSlug === slug : guide.slug === slug);
+
+export const guidePhoto = (guide: PlanningGuide) => {
+  const [slug, index] = guide.photo;
+  const photo = getTour(slug)?.gallery?.[index];
+  if (!photo) throw new Error('Unknown guide photo for ' + guide.slug);
+  return photo;
+};
+
+export function planningLink(key: string, pt: boolean) {
+  if (key === 'lodges') return pt
+    ? { href: '/pt/pousada-jardim-maravilha/', label: 'Compare as estadias de 2 a 4 dias no Jardim Maravilha' }
+    : { href: '/jardim-maravilha-lodge/', label: 'Compare 2, 3 and 4-day stays at Jardim Maravilha' };
+  if (key === 'cruises') return pt
+    ? { href: '/pt/cruzeiros-na-amazonia-saindo-de-manaus/', label: 'Compare os cruzeiros de 3 e 4 dias' }
+    : { href: '/amazon-river-cruises-from-manaus/', label: 'Compare 3 and 4-day Amazon cruises' };
+  const tour = getTour(key);
+  if (tour) return pt
+    ? { href: '/pt/experiencias/' + tour.ptSlug + '/', label: tour.ptSeoTitle }
+    : { href: '/experiences/' + tour.slug + '/', label: tour.seoTitle };
+  const guide = getPlanningGuide(key);
+  if (!guide) throw new Error('Unknown link in planning guides: ' + key);
+  return pt
+    ? { href: '/pt/guia/' + guide.ptSlug + '/', label: guide.ptTitle }
+    : { href: '/guide/' + guide.slug + '/', label: guide.title };
+}
+
+export const guidesForTour = (slug: string) =>
+  planningGuides.filter(guide => guide.relatedTourSlugs.includes(slug))
+    .sort((a,b) => a.relatedTourSlugs.indexOf(slug) - b.relatedTourSlugs.indexOf(slug))
+    .slice(0,4);

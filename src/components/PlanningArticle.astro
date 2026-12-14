@@ -1,7 +1,7 @@
 ---
 import '../styles/planning-article.css';
 import type { PlanningGuide } from '../data/planningGuides';
-import { planningGuides } from '../data/planningGuides';
+import { planningGuides, guidePhoto, planningLink } from '../data/planningGuides';
 import { tours } from '../data/tours';
 
 interface Props { guide: PlanningGuide; lang?: 'en' | 'pt-BR' }
@@ -11,10 +11,13 @@ const sections = isPt ? guide.ptSections : guide.sections;
 const home = isPt ? '/pt/' : '/';
 const guideHub = isPt ? '/pt/guia-de-viagem-amazonia-brasileira/' : '/brazilian-amazon-travel-guide/';
 const relatedTours = guide.relatedTourSlugs.map((slug) => tours.find((tour) => tour.slug === slug)).filter(Boolean);
-const otherGuides = planningGuides.filter((item) => item.slug !== guide.slug).slice(0, 3);
+const photo = guidePhoto(guide);
+const relevance = (item: PlanningGuide) => item.relatedTourSlugs.filter(slug => guide.relatedTourSlugs.includes(slug)).length;
+const otherGuides = planningGuides.filter(item => item.slug !== guide.slug)
+  .sort((a,b) => relevance(b) - relevance(a)).slice(0, 3);
 const message = encodeURIComponent(isPt
-  ? `Olá Antonio, gostaria de planejar um passeio na Amazônia.\n\nDatas:\nNúmero de viajantes:\nPrincipais interesses:`
-  : `Hello Antonio, I would like to plan an Amazon tour.\n\nTravel dates:\nNumber of travellers:\nMain interests:`);
+  ? `Olá Antonio, li o guia “${guide.ptTitle}” e gostaria de planejar um passeio.\n\nDatas:\nNúmero de viajantes:\nPrincipais interesses:`
+  : `Hello Antonio, I read “${guide.title}” and would like to plan my trip.\n\nTravel dates:\nNumber of travellers:\nMain interests:`);
 ---
 
 <article class="planning-article">
@@ -31,10 +34,18 @@ const message = encodeURIComponent(isPt
   <div class="planning-layout wrap">
     <div class="planning-content">
       {sections.map((section, index) => <section>
-        <span class="planning-number">{String(index + 1).padStart(2, '0')}</span>
+        <span class="planning-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <h2>{section.heading}</h2>
         {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         {section.bullets && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}
+        {guide.links[index].map(key => {
+          const link = planningLink(key, isPt);
+          return <a class="planning-link" href={link.href}>{link.label} →</a>;
+        })}
+        {index === 0 && <figure class="planning-photo">
+          <img src={photo.src} alt={isPt ? photo.ptAlt : photo.alt} loading="lazy" decoding="async" />
+          <figcaption>{isPt ? photo.ptAlt : photo.alt}</figcaption>
+        </figure>}
       </section>)}
     </div>
     <aside class="planning-aside">

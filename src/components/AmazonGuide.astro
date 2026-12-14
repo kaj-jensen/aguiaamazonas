@@ -177,7 +177,7 @@ const faqSchema = {
 <section class="water-cycle" id="seasons">
   <div class="wrap">
     <div class="guide-section-head"><div><p class="eyebrow light">{isPt ? 'O pulso das águas' : 'The pulse of the water'}</p><h2>{content.seasonTitle}</h2></div><p>{content.seasonLead}</p></div>
-    <div class="season-grid">{content.seasons.map(([months, title, text], index) => <article><span>0{index + 1}</span><small>{months}</small><h3>{title}</h3><p>{text}</p></article>)}</div>
+    <div class="season-grid">{content.seasons.map(([months, title, text], index) => <article><span>{String(index + 1).padStart(2, '0')}</span><small>{months}</small><h3>{title}</h3><p>{text}</p></article>)}</div>
   </div>
 </section>
 

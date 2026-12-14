@@ -4,8 +4,12 @@ interface Props { tour: Tour; lang?: 'en' | 'pt-BR'; signature?: boolean }
 const { tour, lang = 'en', signature = false } = Astro.props;
 const isPt = lang === 'pt-BR';
 const href = isPt ? `/pt/experiencias/${tour.ptSlug}/` : `/experiences/${tour.slug}/`;
-const imageSrcset = tour.imageSmall && tour.imageMedium
-  ? `${tour.imageSmall} 600w, ${tour.imageMedium} 1000w, ${tour.image} ${tour.imageWidth ?? 1400}w`
+const imageSrcset = tour.imageSmall
+  ? [
+      `${tour.imageSmall} 600w`,
+      tour.imageMedium && `${tour.imageMedium} 1000w`,
+      `${tour.image} ${tour.imageWidth ?? 1400}w`,
+    ].filter(Boolean).join(', ')
   : undefined;
 ---
 <article class="tour-card" style={`--accent:${tour.accent}`}>

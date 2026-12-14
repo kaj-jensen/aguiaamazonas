@@ -71,3 +71,7 @@ The English and Portuguese travel guides use two illustrative images in the day 
 
 - `public/images/travel-guide/flooded-forest-paddler-{560,1080}.webp` is an AI-generated view from a canoe in a flooded rainforest. The paddler is fictional.
 - `public/images/travel-guide/forest-hammock-camp-{560,1080}.webp` is an AI-assisted reinterpretation of the supplied `Amazon hammock overnight.jpg` via `public/images/jardim-maravilha/amazon-hammock-camp-1000.webp`. It reframes the simple netted camp in evening light. Sleeping in a hammock is optional on the four-day stay.
+
+## Distinct lodge-package covers — 14 December 2026
+
+The two-, three- and four-day lodge tours now reuse the existing `jardim-package-{boat,river,waterfall}-cinematic-{600,1000}.webp` photographs respectively across the homepage cards and individual tour pages in both languages. Each stay has its own cover, consistent with the lodge landing-page packages. Sources and editorial refinements are recorded in `docs/media/lodge-package-image-refinements.md`.

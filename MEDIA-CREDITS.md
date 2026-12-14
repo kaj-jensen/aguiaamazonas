@@ -64,3 +64,10 @@ The lodge landing page uses three AI-assisted editorial refinements of supplied 
 ## Cinematic lodge gallery — 1 December 2026
 
 The lodge landing-page gallery now matches the approved package-card treatment through AI-assisted editorial refinements of `Amazon tourguide Antonio.jpg`, `Amazon giant tree.jpg`, and `Amazon hammock overnight.jpg`. Warm natural highlights, richer greens, balanced contrast and clearer detail enhance the photographs. Original files and previous derivatives remain preserved. Responsive WebP derivatives use the `jardim-gallery-*-cinematic-` prefix; source mapping, method and exact prompts are recorded in `docs/media/lodge-gallery-image-refinements.md`.
+
+## Travel guide journey cards — 14 December 2026
+
+The English and Portuguese travel guides use two illustrative images in the day trip and overnight cards. Each is supplied as a 560 and a 1080 pixel square WebP. The original tour and lodge photographs remain unchanged.
+
+- `public/images/travel-guide/flooded-forest-paddler-{560,1080}.webp` is an AI-generated view from a canoe in a flooded rainforest. The paddler is fictional.
+- `public/images/travel-guide/forest-hammock-camp-{560,1080}.webp` is an AI-assisted reinterpretation of the supplied `Amazon hammock overnight.jpg` via `public/images/jardim-maravilha/amazon-hammock-camp-1000.webp`. It reframes the simple netted camp in evening light. Sleeping in a hammock is optional on the four-day stay.

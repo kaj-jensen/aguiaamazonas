@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContact from '../components/FloatingContact.astro';
 import AnalyticsConsent from '../components/AnalyticsConsent.astro';
+import CruiseDepartureNotice from '../components/CruiseDepartureNotice.astro';
 import '../styles/fonts.css';
 import globalStyles from '../styles/global.css?raw';
 import globalStylesUrl from '../styles/global.css?url';
@@ -19,9 +20,11 @@ interface Props {
   alternateEn?: string;
   alternatePt?: string;
   robots?: string;
+  showCruiseDeparture?: boolean;
+  cruiseName?: string;
 }
 
-const { title, description, image, imageAlt, lang = 'en', alternateEn, alternatePt, robots = 'index,follow,max-image-preview:large' } = Astro.props;
+const { title, description, image, imageAlt, lang = 'en', alternateEn, alternatePt, robots = 'index,follow,max-image-preview:large', showCruiseDeparture = false, cruiseName } = Astro.props;
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/pt/';
 const firstScreenStyles = isHome ? criticalStyles(globalStyles) : globalStyles;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -98,7 +101,7 @@ const travelAgencySchema = {
   </head>
   <body>
     <Header lang={lang} alternateEn={alternateEn} alternatePt={alternatePt} />
-    <main><slot /></main>
+    <main>{(isHome || showCruiseDeparture) && <CruiseDepartureNotice lang={lang} tourName={cruiseName} />}<slot /></main>
     <Footer lang={lang} />
     <FloatingContact lang={lang} />
     <AnalyticsConsent lang={lang} />

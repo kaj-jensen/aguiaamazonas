@@ -1,17 +1,17 @@
 ---
 import { getNextCruiseDeparture, formatCruiseDeparture } from '../../lib/cruise-schedule.js';
 
-interface Props { lang?: 'en' | 'pt-BR' }
-const { lang = 'en' } = Astro.props;
+interface Props { lang?: 'en' | 'pt-BR'; emphasis?: boolean }
+const { lang = 'en', emphasis = false } = Astro.props;
 const departure = getNextCruiseDeparture();
 ---
-<span class="next-cruise-departure">
+<span class:list={['next-cruise-departure', { emphasis }]}>
   <strong>{lang === 'pt-BR' ? 'Próxima saída' : 'Next departure'}:</strong>{' '}
   <time datetime={departure.toISOString()} data-next-cruise-departure={lang}>{formatCruiseDeparture(departure, lang)}</time>
 </span>
 
 <script>
-  import { getNextCruiseDeparture, formatCruiseDeparture } from '../../lib/cruise-schedule.js';
+  import { getNextCruiseDeparture, formatCruiseDeparture, cruisePlanningUrl } from '../../lib/cruise-schedule.js';
 
   let refreshTimer: number | undefined;
   function refreshDepartures() {
@@ -24,6 +24,10 @@ const departure = getNextCruiseDeparture();
       const language = element.dataset.nextCruiseDeparture === 'pt-BR' ? 'pt-BR' : 'en';
       element.dateTime = departure.toISOString();
       element.textContent = formatCruiseDeparture(departure, language);
+    }
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-cruise-planning-link]')) {
+      const language = link.dataset.cruisePlanningLink === 'pt-BR' ? 'pt-BR' : 'en';
+      link.href = cruisePlanningUrl(departure, language, decodeURIComponent(link.dataset.cruiseName || ''));
     }
     // Update at departure time, and resynchronise daily on long-open tabs.
     const delay = Math.max(1000, Math.min(departure.getTime() - now.getTime() + 50, 86_400_000));
@@ -38,4 +42,6 @@ const departure = getNextCruiseDeparture();
 
 <style>
   .next-cruise-departure { display: block; margin-bottom: 6px; }
+  .emphasis strong { display: block; margin: 0 0 3px; font-size: 12px; font-weight: 700; line-height: 1.4; }
+  .emphasis time { display: block; font-size: clamp(21px, 2vw, 27px); font-weight: 700; line-height: 1.25; }
 </style>

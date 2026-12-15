@@ -48,11 +48,11 @@ const imageSrcset = tour.imageSmall
         </ul>
       </div>
     )}
-    {tour.kind === 'cruise' && <div class="cruise-departures"><NextCruiseDeparture lang={lang} /><strong>{isPt ? 'Saídas' : 'Departures'}:</strong> {isPt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}</div>}
+    {tour.kind === 'cruise' && <div class="cruise-departures"><NextCruiseDeparture lang={lang} emphasis /><strong>{isPt ? 'Saídas' : 'Departures'}:</strong> {isPt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}</div>}
     <div class="tour-meta"><span>{isPt ? tour.ptGroup : tour.group}</span><a href={href}>{isPt ? 'Descobrir' : 'Explore'} <b>↗</b></a></div>
   </div>
 </article>
 
 <style>
-  .cruise-departures { margin-bottom: 20px; color: var(--canopy); font-size: 14px; line-height: 1.5; }
+  .cruise-departures { margin-bottom: 20px; padding: 15px 17px; border-left: 4px solid var(--sun); border-radius: 0 6px 6px 0; background: #edf3e8; color: #0d3025; font-size: 13px; line-height: 1.5; }
 </style>

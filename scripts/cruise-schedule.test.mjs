@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getNextCruiseDeparture, formatCruiseDeparture, renderCruiseDepartures } from '../lib/cruise-schedule.js';
+import { getNextCruiseDeparture, formatCruiseDeparture, renderCruiseDepartures, cruisePlanningUrl } from '../lib/cruise-schedule.js';
 import { onRequest } from '../functions/_middleware.js';
 
 for (const [name, now, expected] of [
@@ -57,6 +57,26 @@ test('Pages serves fresh dates without static cache validators and keeps CSP', a
   assert.ok(html.includes(`datetime="${getNextCruiseDeparture().toISOString()}"`));
   assert.match(response.headers.get('Content-Security-Policy'), /script-src[^;]*'sha256-/);
   assert.doesNotMatch(response.headers.get('Content-Security-Policy'), /script-src[^;]*'unsafe-inline'/);
+});
+
+test('planning links keep the departure date and package name in both languages', () => {
+  for (const [language, name, date] of [
+    ['en', 'Rio Negro River Cruise', '15 January 2027'],
+    ['pt-BR', 'Cruzeiro de expedição em Anavilhanas', '15 de janeiro de 2027'],
+  ]) {
+    const html = `<a href="https://wa.me/5592994587173?text=old" data-cruise-planning-link="${language}" data-cruise-name="${encodeURIComponent(name)}" target="_blank">Plan</a>`;
+    const rendered = renderCruiseDepartures(html, new Date('2026-12-20T12:00:00Z'));
+    const url = new URL(rendered.match(/href="([^"]*)"/)[1]);
+    assert.equal(url.origin, 'https://wa.me');
+    assert.equal(url.pathname, '/5592994587173');
+    const message = url.searchParams.get('text');
+    assert.ok(message.includes(name));
+    assert.ok(message.includes(date));
+    assert.ok(message.includes(language === 'en' ? 'confirm availability' : 'confirmar a disponibilidade'));
+    assert.ok(rendered.includes('target="_blank"'));
+  }
+  const generic = new URL(cruisePlanningUrl(new Date('2027-01-15T12:00:00Z'), 'en'));
+  assert.ok(generic.searchParams.get('text').includes('an Amazon cruise'));
 });
 
 test('unrelated static HTML keeps its cache headers', async () => {

@@ -4,6 +4,7 @@ import { getTour } from '../data/tours';
 import { cruiseDepartureDates } from '../data/cruiseSchedule';
 import { planningLink } from '../data/planningGuides';
 import CruiseRoute from './CruiseRoute.astro';
+import NextCruiseDeparture from './NextCruiseDeparture.astro';
 interface Props { portuguese?: boolean }
 const { portuguese: pt = false } = Astro.props;
 const enPath = '/amazon-river-cruises-from-manaus/';
@@ -57,7 +58,7 @@ const schema = {
       <p class="eyebrow light">{pt ? 'Rio Negro · 3 ou 4 dias' : 'Rio Negro · 3 or 4 days'}</p>
       <h1>{pt ? 'Cruzeiros na Amazônia' : 'Amazon River Cruises'} <em>{pt ? 'saindo de Manaus' : 'from Manaus'}</em></h1>
       <p>{pt ? 'Durma a bordo de um barco regional e explore o Rio Negro com Antonio. Compare três dias no Rio Negro com quatro dias até Anavilhanas.' : 'Sleep on a traditional riverboat and explore the Rio Negro with Antonio. Choose three days on the river or four days with a canoe trip in Anavilhanas.'}</p>
-      <p class="cruise-departures"><strong>{pt ? 'Saídas' : 'Departures'}: {pt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}.</strong></p>
+      <p class="cruise-departures"><NextCruiseDeparture lang={language} /><strong>{pt ? 'Saídas' : 'Departures'}: {pt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}.</strong></p>
       <a class="button primary" href="#routes">{pt ? 'Comparar os roteiros' : 'Compare the cruises'} ↓</a>
     </div>
     <img src={short.image} srcset={imageSrcset(short)} sizes="(max-width: 900px) 100vw, 50vw" width={short.imageWidth} height={short.imageHeight} alt={pt ? short.ptImageAlt : short.imageAlt} fetchpriority="high" />
@@ -82,7 +83,7 @@ const schema = {
           <div class="choice">
             <p class="eyebrow">{picks[i][0]}</p>
             <h3>{i === 0 ? 'Rio Negro' : 'Anavilhanas'}</h3>
-            <p class="cruise-departures"><strong>{pt ? 'Saídas' : 'Departures'}: {pt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}.</strong></p>
+            <p class="cruise-departures"><NextCruiseDeparture lang={language} /><strong>{pt ? 'Saídas' : 'Departures'}: {pt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}.</strong></p>
             <p>{picks[i][1]}</p>
             <strong>{picks[i][2]}</strong>
             <CruiseRoute extended={i===1} pt={pt} />

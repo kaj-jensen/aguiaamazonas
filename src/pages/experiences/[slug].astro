@@ -65,7 +65,7 @@ const tourSchema = {
   ],
 };
 ---
-<BaseLayout title={tour.seoTitle} description={tour.seoDescription} image={tour.image} imageAlt={tour.imageAlt} alternateEn={englishPath} alternatePt={portuguesePath}>
+<BaseLayout title={tour.seoTitle} description={tour.seoDescription} image={tour.image} imageAlt={tour.imageAlt} alternateEn={englishPath} alternatePt={portuguesePath} showCruiseDeparture={tour.kind === 'cruise'} cruiseName={tour.name}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(tourSchema)}></script>
   <section class="tour-hero" style={`--accent:${tour.accent}`}>
     <div class="tour-hero-image"><img src={tour.image} srcset={imageSrcset} sizes="(max-width: 900px) 100vw, 50vw" width={tour.imageWidth} height={tour.imageHeight} alt={tour.imageAlt} fetchpriority="high" /><div class="image-index">AMZ / {String(tours.indexOf(tour)+1).padStart(2,'0')}</div></div>

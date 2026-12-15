@@ -1,0 +1,42 @@
+---
+import NextCruiseDeparture from './NextCruiseDeparture.astro';
+import { cruiseDepartureDates, cruisePlanningUrl, getNextCruiseDeparture } from '../../lib/cruise-schedule.js';
+
+interface Props { lang?: 'en' | 'pt-BR'; tourName?: string }
+const { lang = 'en', tourName = '' } = Astro.props;
+const pt = lang === 'pt-BR';
+const compare = pt ? '/pt/cruzeiros-na-amazonia-saindo-de-manaus/' : '/amazon-river-cruises-from-manaus/';
+---
+<aside class="cruise-notice" aria-label={pt ? 'Planeje seu cruzeiro' : 'Plan your cruise'}>
+  <div class="cruise-notice-inner">
+    <div class="cruise-notice-copy">
+      <p class="cruise-notice-kicker">{pt ? 'Cruzeiros de 3 ou 4 dias · Manaus' : '3 or 4-day cruises · Manaus'}</p>
+      <NextCruiseDeparture lang={lang} emphasis />
+      <p class="cruise-notice-schedule">{pt ? 'Saídas: ' + cruiseDepartureDates.pt : 'Departures: ' + cruiseDepartureDates.en} · {pt ? '08h00 de Manaus' : '08:00 Manaus time'}</p>
+    </div>
+    <div class="cruise-notice-actions">
+      <a class="cruise-notice-plan" href={cruisePlanningUrl(getNextCruiseDeparture(), lang, tourName)} data-cruise-planning-link={lang} data-cruise-name={encodeURIComponent(tourName)} target="_blank" rel="noreferrer">
+        {pt ? 'Planejar com Antonio' : 'Plan with Antonio'} <span aria-hidden="true">↗</span>
+      </a>
+      <a class="cruise-notice-compare" href={compare}>{pt ? 'Ver cruzeiros de 3 e 4 dias' : 'Explore 3 and 4-day cruises'} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .cruise-notice { background: #f6e7b7; color: #0d3025; border-bottom: 1px solid #dbc67d; }
+  .cruise-notice-inner { width: min(100% - 48px, 1240px); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; }
+  .cruise-notice-copy { min-width: 0; }
+  .cruise-notice-kicker { margin: 0 0 6px; font-size: 11px; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; }
+  .cruise-notice-schedule { margin: 0; font-size: 12px; line-height: 1.5; }
+  .cruise-notice-actions { flex: none; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  .cruise-notice-plan { display: inline-flex; justify-content: center; align-items: center; gap: 18px; min-height: 46px; padding: 11px 20px; background: #0d3025; color: #fff; border: 2px solid #0d3025; border-radius: 6px; font-size: 14px; line-height: 1.3; font-weight: 700; }
+  .cruise-notice-plan:hover { background: #205844; border-color: #205844; }
+  .cruise-notice-compare { font-size: 12px; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+  .cruise-notice a:focus-visible { outline: 3px solid #0d3025; outline-offset: 4px; }
+  @media(max-width: 650px) {
+    .cruise-notice-inner { width: calc(100% - 36px); align-items: stretch; flex-direction: column; gap: 12px; padding-block: 14px; }
+    .cruise-notice-actions { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; }
+    .cruise-notice-plan { padding: 10px 14px; font-size: 13px; gap: 12px; }
+  }
+</style>

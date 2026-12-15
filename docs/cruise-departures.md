@@ -8,4 +8,6 @@ The existing Cloudflare Pages middleware refreshes these date elements on every 
 
 The small client script also refreshes at departure time and when a tab becomes visible or returns from the back/forward cache. This keeps an already-open page current. It uses Manaus time regardless of the visitor's timezone and resynchronises at least daily.
 
+A highlighted departure notice appears immediately below the navigation on both homepages, the cruise comparison pages and individual cruise pages. It shows the next date, monthly schedule, Manaus boarding time, a route comparison link and a direct WhatsApp planning link. The message includes the displayed date and, on package pages, the package name. Cloudflare and the client refresh this link alongside the date, including without JavaScript. Opening the link prepares a message; the traveller sends it in WhatsApp.
+
 `npm run test:cruise-schedule` checks boarding cutoffs, month/year transitions, leap day, language formatting, stale build replacement, caching and CSP preservation. The production release gate also runs the desktop/mobile browser checks, including an open-page rollover, visitors in other timezones and JavaScript-disabled delivery. No scheduled job or calendar service is required.

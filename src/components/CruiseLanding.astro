@@ -51,7 +51,7 @@ const schema = {
   })) }
 };
 ---
-<BaseLayout title={title} description={description} image={short.image} imageAlt={pt ? short.ptImageAlt : short.imageAlt} alternateEn={enPath} alternatePt={ptPath} lang={language}>
+<BaseLayout title={title} description={description} image={short.image} imageAlt={pt ? short.ptImageAlt : short.imageAlt} alternateEn={enPath} alternatePt={ptPath} lang={language} showCruiseDeparture>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}></script>
   <header class="sailing">
     <div>

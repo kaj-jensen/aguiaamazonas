@@ -4,6 +4,7 @@ import '../../../styles/tour-details.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { tours, type Tour } from '../../../data/tours';
 import { getTourDetail } from '../../../data/tourDetails';
+import { cruiseDepartureDates } from '../../../data/cruiseSchedule';
 import { guidesForTour, planningLink } from '../../../data/planningGuides';
 export function getStaticPaths(){return tours.map((tour)=>({params:{slug:tour.ptSlug},props:{tour}}));}
 interface Props { tour: Tour }
@@ -70,6 +71,7 @@ const tourSchema = {
       <p class="eyebrow">{tour.ptEyebrow}</p><h1>{tour.ptName}</h1><p>{tour.ptSummary}</p>
       <p class="guide-language-proof"><strong>Conduzido por Antonio</strong> · Guia local credenciado · Português e inglês</p>
       <div class="tour-facts"><div><span>Duração</span><b>{tour.ptDuration}</b></div><div><span>Estilo</span><b>{tour.ptGroup}</b></div></div>
+      {tour.kind === 'cruise' && <p class="cruise-departures"><strong>Saídas:</strong> {cruiseDepartureDates.pt}.</p>}
       <a class="button primary" href={`https://wa.me/5592994587173?text=${message}`} target="_blank" rel="noreferrer">Consultar disponibilidade com Antonio</a>
       <div class="tour-booking-proof" aria-label="Por que viajar com a Águia Amazonas">
         <a href="https://www.tripadvisor.com/Attraction_Review-g303235-d7940404-Reviews-Aguia_Amazonas_Turismo_Day_Tours-Manaus_Amazon_River_State_of_Amazonas.html" target="_blank" rel="noreferrer"><strong>4,9 / 5</strong><span>Tripadvisor</span></a>

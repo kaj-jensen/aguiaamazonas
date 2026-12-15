@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getTour } from '../data/tours';
+import { cruiseDepartureDates } from '../data/cruiseSchedule';
 import { planningLink } from '../data/planningGuides';
 import CruiseRoute from './CruiseRoute.astro';
 interface Props { portuguese?: boolean }
@@ -32,13 +33,13 @@ const questions = pt ? [
   ['Posso viajar sozinho ou em casal?', 'Os grupos costumam ter de quatro a oito viajantes. Envie suas datas e o número de pessoas para saber se há saída compatível e qual é o mínimo para confirmá-la.'],
   ['Como são as noites no barco?', 'No roteiro de três dias, planeje dormir em rede. No de quatro dias, confirme a embarcação se precisar de cabine. Em ambos os barcos, os banheiros e chuveiros são compartilhados.'],
   ['O que está incluído?', 'Os dois roteiros incluem hospedagem a bordo, refeições, água, acompanhamento de Antonio e as atividades do programa. Confirme o traslado e o ponto de embarque. Refrigerantes, bebidas alcoólicas e seguro de viagem ficam por conta do viajante.'],
-  ['Que voos posso reservar?', 'As saídas variam. Confirme o dia do embarque antes de reservar os voos. Planeje chegar a Manaus na véspera e deixe uma margem após o retorno previsto para as 17h do último dia.']
+  ['Que voos posso reservar?', `As saídas são nos dias ${cruiseDepartureDates.pt}. Confirme a disponibilidade com Antonio antes de reservar os voos. Planeje chegar a Manaus na véspera e deixe uma margem após o retorno previsto para as 17h do último dia.`]
 ] : [
   ['When is the best time to go?', 'High water, often in May and June, can open canoe routes through flooded forest. Falling water exposes banks and walking trails. Ask Antonio which channels are accessible for your dates, as river levels vary each year.'],
   ['Can I join on my own or as a couple?', 'Groups usually have four to eight travellers. Send your dates and party size to check for a matching departure and the minimum group size needed to confirm it.'],
   ['What is it like to sleep on board?', 'Plan on a hammock for the three-day itinerary. If you need a cabin on the four-day route, confirm the assigned boat before booking. Both have shared toilets and showers.'],
   ['What is included?', 'Both trips cover accommodation on board, meals, water, Antonio as your guide and the activities on the itinerary. Confirm pickup and transfers for your trip. Soft drinks, alcohol and personal travel insurance are extra.'],
-  ['When should I book flights?', 'Departure dates vary. Check your sailing before buying flights. Plan to arrive in Manaus the previous day and allow a buffer after the expected return around 17:00 on the last day.']
+  ['When should I book flights?', `Departures are on the ${cruiseDepartureDates.en}. Confirm availability with Antonio before buying flights. Plan to arrive in Manaus the previous day and allow a buffer after the expected return around 17:00 on the last day.`]
 ];
 const message = pt ? 'Olá Antonio, estou comparando os cruzeiros de 3 e 4 dias. Quais saídas estão disponíveis? Datas da viagem e número de pessoas: ' : 'Hello Antonio, I am comparing the 3 and 4-day cruises. Which departures are available? Travel dates and number of travellers: ';
 const schema = {
@@ -56,6 +57,7 @@ const schema = {
       <p class="eyebrow light">{pt ? 'Rio Negro · 3 ou 4 dias' : 'Rio Negro · 3 or 4 days'}</p>
       <h1>{pt ? 'Cruzeiros na Amazônia' : 'Amazon River Cruises'} <em>{pt ? 'saindo de Manaus' : 'from Manaus'}</em></h1>
       <p>{pt ? 'Durma a bordo de um barco regional e explore o Rio Negro com Antonio. Compare três dias no Rio Negro com quatro dias até Anavilhanas.' : 'Sleep on a traditional riverboat and explore the Rio Negro with Antonio. Choose three days on the river or four days with a canoe trip in Anavilhanas.'}</p>
+      <p class="cruise-departures"><strong>{pt ? 'Saídas' : 'Departures'}: {pt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}.</strong></p>
       <a class="button primary" href="#routes">{pt ? 'Comparar os roteiros' : 'Compare the cruises'} ↓</a>
     </div>
     <img src={short.image} srcset={imageSrcset(short)} sizes="(max-width: 900px) 100vw, 50vw" width={short.imageWidth} height={short.imageHeight} alt={pt ? short.ptImageAlt : short.imageAlt} fetchpriority="high" />
@@ -63,7 +65,7 @@ const schema = {
   <div class="logbook">
     <dl class="wrap">
       {(pt ? [['Embarque','Manaus · 8h'],['Grupo habitual','4 a 8 pessoas'],['Retorno previsto','Por volta das 17h'],['Guia','Português e inglês']] :
-       [['Departure','Manaus · 08:00'],['Typical group','4–8 travellers'],['Expected return','Around 17:00'],['Guide','English & Portuguese']]).map(([key,value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+       [['Boarding','Manaus · 08:00'],['Typical group','4–8 travellers'],['Expected return','Around 17:00'],['Guide','English & Portuguese']]).map(([key,value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
     </dl>
   </div>
   <section class="wrap compare" id="routes">
@@ -80,6 +82,7 @@ const schema = {
           <div class="choice">
             <p class="eyebrow">{picks[i][0]}</p>
             <h3>{i === 0 ? 'Rio Negro' : 'Anavilhanas'}</h3>
+            <p class="cruise-departures"><strong>{pt ? 'Saídas' : 'Departures'}: {pt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}.</strong></p>
             <p>{picks[i][1]}</p>
             <strong>{picks[i][2]}</strong>
             <CruiseRoute extended={i===1} pt={pt} />

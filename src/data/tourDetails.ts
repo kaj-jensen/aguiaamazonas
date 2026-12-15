@@ -1,3 +1,5 @@
+import { cruiseDepartureDates } from './cruiseSchedule';
+
 export type TourDetail = {
   introduction: string[];
   ptIntroduction: string[];
@@ -100,7 +102,8 @@ export const tourDetails: Record<string, TourDetail> = {
     ],
     facts: [
       { label: 'Group', value: 'Normally 4–8 guests', ptLabel: 'Grupo', ptValue: 'Normalmente 4–8 viajantes' },
-      { label: 'Departure', value: '08:00 from Manaus', ptLabel: 'Saída', ptValue: '08h00 de Manaus' },
+      { label: 'Departures', value: cruiseDepartureDates.en, ptLabel: 'Saídas', ptValue: cruiseDepartureDates.pt },
+      { label: 'Boarding', value: '08:00 from Manaus', ptLabel: 'Embarque', ptValue: '08h00 de Manaus' },
       { label: 'Sleeping', value: 'Hammocks on covered upper deck', ptLabel: 'Pernoite', ptValue: 'Redes no convés superior coberto' },
       { label: 'On board', value: 'Shared showers, toilets and kitchen', ptLabel: 'A bordo', ptValue: 'Chuveiros, banheiros e cozinha compartilhados' },
     ],
@@ -120,14 +123,15 @@ export const tourDetails: Record<string, TourDetail> = {
     ],
     facts: [
       { label: 'Group', value: 'Normally 4–8 guests', ptLabel: 'Grupo', ptValue: 'Normalmente 4–8 viajantes' },
-      { label: 'Departure', value: '08:00 from Manaus', ptLabel: 'Saída', ptValue: '08h00 de Manaus' },
+      { label: 'Departures', value: cruiseDepartureDates.en, ptLabel: 'Saídas', ptValue: cruiseDepartureDates.pt },
+      { label: 'Boarding', value: '08:00 from Manaus', ptLabel: 'Embarque', ptValue: '08h00 de Manaus' },
       { label: 'Sleeping', value: 'Hammock or cabin, by boat', ptLabel: 'Pernoite', ptValue: 'Rede ou cabine, conforme o barco' },
       { label: 'Return', value: 'Around 17:00 on Day 4', ptLabel: 'Retorno', ptValue: 'Por volta das 17h00 no Dia 4' },
     ],
     notIncluded: ['Alcoholic and soft drinks', 'Guide and crew gratuities', 'Personal travel insurance'],
     ptNotIncluded: ['Bebidas alcoólicas e refrigerantes', 'Gorjetas para guia e tripulação', 'Seguro pessoal de viagem'],
-    goodToKnow: ['Departure dates vary each month and should be confirmed before booking flights.', 'The final boat and sleeping arrangement depend on group size and availability.', 'The order of canoe and forest activities may change with weather and water level.'],
-    ptGoodToKnow: ['As datas de saída variam a cada mês e devem ser confirmadas antes da compra dos voos.', 'O barco e a forma de pernoite dependem do tamanho do grupo e da disponibilidade.', 'A ordem das atividades pode mudar conforme o clima e o nível da água.'],
+    goodToKnow: [`Departures are on the ${cruiseDepartureDates.en}. Confirm availability with Antonio before booking flights.`, 'The final boat and sleeping arrangement depend on group size and availability.', 'The order of canoe and forest activities may change with weather and water level.'],
+    ptGoodToKnow: [`As saídas são nos dias ${cruiseDepartureDates.pt}. Confirme a disponibilidade com Antonio antes de comprar os voos.`, 'O barco e a forma de pernoite dependem do tamanho do grupo e da disponibilidade.', 'A ordem das atividades pode mudar conforme o clima e o nível da água.'],
   },
   'amazon-jungle-survival-experience': {
     introduction: [

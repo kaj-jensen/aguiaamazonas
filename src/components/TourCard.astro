@@ -1,6 +1,7 @@
 ---
 import type { Tour } from '../data/tours';
 import { cruiseDepartureDates } from '../data/cruiseSchedule';
+import NextCruiseDeparture from './NextCruiseDeparture.astro';
 interface Props { tour: Tour; lang?: 'en' | 'pt-BR'; signature?: boolean }
 const { tour, lang = 'en', signature = false } = Astro.props;
 const isPt = lang === 'pt-BR';
@@ -47,7 +48,7 @@ const imageSrcset = tour.imageSmall
         </ul>
       </div>
     )}
-    {tour.kind === 'cruise' && <div class="cruise-departures"><strong>{isPt ? 'Saídas' : 'Departures'}:</strong> {isPt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}</div>}
+    {tour.kind === 'cruise' && <div class="cruise-departures"><NextCruiseDeparture lang={lang} /><strong>{isPt ? 'Saídas' : 'Departures'}:</strong> {isPt ? cruiseDepartureDates.pt : cruiseDepartureDates.en}</div>}
     <div class="tour-meta"><span>{isPt ? tour.ptGroup : tour.group}</span><a href={href}>{isPt ? 'Descobrir' : 'Explore'} <b>↗</b></a></div>
   </div>
 </article>

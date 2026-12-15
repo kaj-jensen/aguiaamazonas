@@ -1,0 +1,41 @@
+---
+import { getNextCruiseDeparture, formatCruiseDeparture } from '../../lib/cruise-schedule.js';
+
+interface Props { lang?: 'en' | 'pt-BR' }
+const { lang = 'en' } = Astro.props;
+const departure = getNextCruiseDeparture();
+---
+<span class="next-cruise-departure">
+  <strong>{lang === 'pt-BR' ? 'Próxima saída' : 'Next departure'}:</strong>{' '}
+  <time datetime={departure.toISOString()} data-next-cruise-departure={lang}>{formatCruiseDeparture(departure, lang)}</time>
+</span>
+
+<script>
+  import { getNextCruiseDeparture, formatCruiseDeparture } from '../../lib/cruise-schedule.js';
+
+  let refreshTimer: number | undefined;
+  function refreshDepartures() {
+    window.clearTimeout(refreshTimer);
+    const dates = document.querySelectorAll<HTMLTimeElement>('time[data-next-cruise-departure]');
+    if (!dates.length) return;
+    const now = new Date();
+    const departure = getNextCruiseDeparture(now);
+    for (const element of dates) {
+      const language = element.dataset.nextCruiseDeparture === 'pt-BR' ? 'pt-BR' : 'en';
+      element.dateTime = departure.toISOString();
+      element.textContent = formatCruiseDeparture(departure, language);
+    }
+    // Update at departure time, and resynchronise daily on long-open tabs.
+    const delay = Math.max(1000, Math.min(departure.getTime() - now.getTime() + 50, 86_400_000));
+    refreshTimer = window.setTimeout(refreshDepartures, delay);
+  }
+  refreshDepartures();
+  window.addEventListener('pageshow', refreshDepartures);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refreshDepartures();
+  });
+</script>
+
+<style>
+  .next-cruise-departure { display: block; margin-bottom: 6px; }
+</style>

@@ -1,0 +1,21 @@
+---
+interface Props { lang?: 'en' | 'pt-BR' }
+const { lang = 'en' } = Astro.props;
+const isPt = lang === 'pt-BR';
+const guideUrl = isPt
+  ? 'https://www.kayak.com.br/Manaus.1117.guide'
+  : 'https://www.kayak.com/Manaus.1117.guide';
+---
+<aside class="kayak-guide" aria-label={isPt ? 'Guia de viagem de Manaus' : 'Manaus travel guide'}>
+  <p>{isPt ? 'Vai passar alguns dias em Manaus?' : 'Spending a few days in Manaus?'}</p>
+  <a href={guideUrl} target="_blank" rel="noopener noreferrer">
+    {isPt ? 'Consulte o guia de viagem de Manaus do KAYAK' : 'Explore the KAYAK Manaus travel guide'} <span aria-hidden="true">↗</span>
+  </a>
+</aside>
+<style>
+  .kayak-guide{margin-top:24px;padding-top:18px;border-top:1px solid #527268}
+  .kayak-guide p{margin:0 0 6px;color:#c6d6cf;font-size:14px;line-height:1.5}
+  .kayak-guide a{color:var(--lime);font-weight:700;font-size:15px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+  .kayak-guide a:hover{color:#fff}
+  .kayak-guide a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+</style>

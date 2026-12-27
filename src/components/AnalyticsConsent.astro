@@ -5,9 +5,8 @@ const { lang = 'en' } = Astro.props;
 const pt = lang === 'pt-BR';
 ---
 <aside class="analytics-consent" data-analytics-panel hidden aria-label={pt ? 'Preferências de cookies' : 'Cookie preferences'}>
-  <ClarityAnalytics project="z78hk57fiy" hosts="aguiaamazonas.com.br,www.aguiaamazonas.com.br" language={pt ? 'pt' : 'en'} />
-  <p>{pt ? 'Usamos cookies opcionais do Google Analytics para entender as visitas. Você pode recusar e usar todo o site.' : 'We use optional Google Analytics cookies to understand visits. You can decline and use the whole website.'}</p>
-  <p><a href={pt ? "/pt/privacidade/" : "/privacy/"}>{pt ? "Privacidade e cookies" : "Privacy and cookies"}</a></p>
+  <ClarityAnalytics project="z78hk57fiy" hosts="aguiaamazonas.com.br,www.aguiaamazonas.com.br" language={pt ? 'pt' : 'en'} scriptOnly />
+  <p>{pt ? 'Com sua permissão, Google Analytics e Microsoft Clarity registram visitas, cliques e rolagem para melhorar o site. Recusar não muda nada.' : 'With your permission, Google Analytics and Microsoft Clarity record visits, clicks and scrolling to help us improve the site. Declining changes nothing for you.'} <a href={pt ? '/pt/privacidade/' : '/privacy/'}>{pt ? 'Privacidade e cookies' : 'Privacy and cookies'}</a></p>
   <div>
     <button type="button" data-analytics-choice="denied">{pt ? 'Recusar' : 'Decline'}</button>
     <button type="button" data-analytics-choice="granted">{pt ? 'Permitir análise' : 'Allow analytics'}</button>
@@ -27,12 +26,14 @@ const pt = lang === 'pt-BR';
 <script is:inline src="/analytics-consent.js?v=contact-events-3" defer></script>
 <style is:global>
   .analytics-consent[hidden] { display: none !important; }
-  .analytics-consent { position: fixed; z-index: 1000; bottom: 12px; left: 12px; right: 12px; margin: auto; max-width: 700px; padding: 16px 20px; background: #fbfaf6; color: #071c16; border: 1px solid #0b3b2e; border-radius: 10px; box-shadow: 0 4px 24px #071c1626; font: 14px/1.5 Arial, sans-serif; }
-  .analytics-consent p { margin: 0 0 12px; }
-  .analytics-consent > div { display: flex; gap: 12px; flex-wrap: wrap; }
-  .analytics-consent button { flex: 1; min-height: 44px; padding: 8px 16px; border: 1px solid #0b3b2e; border-radius: 5px; background: #fbfaf6; color: #071c16; font: inherit; font-weight: 600; cursor: pointer; }
+  .analytics-consent { position: fixed; z-index: 1000; bottom: 12px; left: 12px; right: 12px; margin: auto; max-width: 1080px; padding: 12px 18px; align-items: center; gap: 10px 24px; display: flex; background: #fbfaf6; color: #071c16; border: 1px solid #0b3b2e; border-radius: 10px; box-shadow: 0 4px 24px #071c1626; font: 13px/1.45 Arial, sans-serif; }
+  .analytics-consent p { flex: 1; margin: 0; }
+  .analytics-consent a { text-decoration: underline; text-underline-offset: 2px; }
+  .analytics-consent > div { display: flex; flex: none; gap: 10px; }
+  .analytics-consent button { flex: 1; min-height: 44px; padding: 8px 16px; border: 1px solid #0b3b2e; border-radius: 5px; background: #fbfaf6; color: #071c16; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
   .analytics-consent button:hover { background: #e7ede7; }
   .analytics-consent button:focus-visible, [data-analytics-preferences]:focus-visible { outline: 3px solid #2e9eb3; outline-offset: 3px; }
+  @media (max-width: 760px) { .analytics-consent { flex-direction: column; align-items: stretch; padding: 12px 14px; } .analytics-consent p { flex: none; } }
   [data-analytics-preferences] { background: transparent; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; padding: 8px 0; min-height: 44px; }
   body:has([data-analytics-panel]:not([hidden])) .floating-contact { visibility: hidden; }
 </style>

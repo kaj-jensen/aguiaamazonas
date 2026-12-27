@@ -239,7 +239,7 @@ const faqSchema = {
 <section class="packing-section" id="packing">
   <div class="packing-layout wrap">
     <figure class="packing-visual">
-      <img src="/images/travel-guide/amazon-packing-essentials.webp" alt={isPt ? 'Roupas e equipamentos essenciais para uma viagem à Amazônia' : 'Clothing and essential equipment for an Amazon journey'} loading="lazy" />
+      <img src="/images/travel-guide/amazon-packing-essentials.webp" srcset="/images/travel-guide/amazon-packing-essentials-960.webp 960w, /images/travel-guide/amazon-packing-essentials.webp 1536w" sizes="(max-width: 900px) max(100vw, 630px), 980px" width="1536" height="1024" alt={isPt ? 'Roupas e equipamentos essenciais para uma viagem à Amazônia' : 'Clothing and essential equipment for an Amazon journey'} loading="lazy" />
       <figcaption>{isPt ? 'Leve menos. Viva mais.' : 'Pack less. Experience more.'}</figcaption>
     </figure>
     <div class="packing-content">
@@ -286,7 +286,7 @@ const faqSchema = {
 
 <section class="guide-cta">
   <div><p class="eyebrow light">{isPt ? 'Uma viagem pessoal' : 'A personal journey'}</p><h2>{content.ctaTitle}</h2><p>{content.ctaText}</p><a class="button primary" href="https://wa.me/5592994587173" target="_blank" rel="noreferrer">{content.ask}</a></div>
-  <img src="/images/travel-guide/seasonal-flooded-forest.webp" alt={isPt ? 'Floresta amazônica alagada durante a cheia' : 'Flooded Amazon forest during the high-water season'} loading="lazy" />
+  <img src="/images/travel-guide/seasonal-flooded-forest.webp" srcset="/images/travel-guide/seasonal-flooded-forest-960.webp 960w, /images/travel-guide/seasonal-flooded-forest.webp 1600w" sizes="(max-width: 900px) max(100vw, 570px), max(50vw, 860px)" width="1600" height="900" alt={isPt ? 'Floresta amazônica alagada durante a cheia' : 'Flooded Amazon forest during the high-water season'} loading="lazy" />
 </section>
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>

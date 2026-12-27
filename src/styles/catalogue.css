@@ -326,3 +326,30 @@
   }
 
 .catalogue-head .collection-link{color:var(--canopy);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* Phones: compact rows keep the full trip list scannable without endless scrolling. */
+@media (max-width: 560px) {
+  .experience-section .core-experience { padding: 18px; border-radius: 20px; }
+  .core-experience .tour-image { height: 200px; }
+  .core-experience .tour-copy { padding: 20px 18px; }
+  .core-experience .signature-pitch > p { display: none; }
+  .core-experience .signature-pitch ul { gap: 6px; margin-top: 14px; }
+  .core-experience .signature-pitch li { padding-block: 8px; }
+
+  .finder-controls { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
+  .finder-controls label:first-child { grid-column: 1 / -1; }
+  .finder-grid { gap: 12px; margin-top: 18px; }
+
+  .tour-filter-item .tour-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); border-radius: 10px; overflow: hidden; }
+  .tour-filter-item .tour-image { height: 100%; min-height: 150px; }
+  .tour-filter-item .tour-image span { left: 8px; right: 8px; bottom: 8px; padding: 4px 6px; border-radius: 8px; text-align: center; line-height: 1.25; }
+  .tour-filter-item .tour-copy { padding: 14px; }
+  .tour-filter-item .tour-copy .eyebrow { display: none; }
+  .tour-filter-item .tour-copy h3 { margin-bottom: 6px; font-size: 20px; }
+  .tour-filter-item .tour-copy > p:not(.eyebrow) { display: -webkit-box; overflow: hidden; margin-bottom: 10px; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .tour-filter-item .cruise-departures { margin-bottom: 10px; padding: 8px 10px; font-size: 12px; }
+  .tour-filter-item .cruise-departures .next-cruise-departure.emphasis { margin: 0 0 2px; font-size: 12px; }
+  .tour-filter-item .cruise-departures .next-cruise-departure.emphasis time { font-size: 15px; }
+  .tour-filter-item .tour-meta { gap: 10px; padding-top: 10px; }
+  .tour-filter-item .tour-meta a { flex: none; }
+}

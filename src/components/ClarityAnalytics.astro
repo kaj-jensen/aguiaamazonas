@@ -1,6 +1,6 @@
 ---
-interface Props { project: string; hosts: string; language?: string; disclosureOnly?: boolean; }
-const {project, hosts, language = 'en', disclosureOnly = false} = Astro.props;
+interface Props { project: string; hosts: string; language?: string; disclosureOnly?: boolean; scriptOnly?: boolean; }
+const {project, hosts, language = 'en', disclosureOnly = false, scriptOnly = false} = Astro.props;
 const texts: Record<string,string> = {
  en: 'With your permission, Microsoft Clarity records clicks, scrolling and page interactions to help us find website problems. Form content is masked. Declining does not affect your use of the site.',
  da: 'Med dit samtykke registrerer Microsoft Clarity klik, rulning og sideinteraktioner, så vi kan finde fejl på hjemmesiden. Formularindhold skjules. Du kan afvise og stadig bruge hele siden.',
@@ -14,5 +14,5 @@ const texts: Record<string,string> = {
  ru: 'С вашего согласия Microsoft Clarity записывает нажатия, прокрутку и взаимодействия для поиска проблем на сайте. Содержимое форм скрывается. Вы можете отказаться и продолжить пользоваться всем сайтом.',
 };
 ---
-<p data-clarity-description>{texts[language === 'pt-BR' ? 'pt' : language] ?? texts.en} <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noreferrer">Microsoft Privacy</a></p>
+{!scriptOnly && <p data-clarity-description>{texts[language === 'pt-BR' ? 'pt' : language] ?? texts.en} <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noreferrer">Microsoft Privacy</a></p>}
 {!disclosureOnly && <script is:inline defer src="/clarity-consent.js" data-project={project} data-hosts={hosts}></script>}

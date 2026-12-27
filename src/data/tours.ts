@@ -39,7 +39,7 @@ export type Tour = {
 export const tours: Tour[] = [
   {
     slug: 'full-day-tour-from-manaus',
-    ptSlug: 'um-dia-de-adventura',
+    ptSlug: 'um-dia-de-aventura',
     kind: 'day',
     name: 'Full Day Amazon Experience',
     ptName: 'Um dia de aventura na Amazônia',

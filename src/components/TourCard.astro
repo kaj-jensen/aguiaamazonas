@@ -20,7 +20,7 @@ const imageSrcset = tour.imageSmall
       src={tour.image}
       srcset={imageSrcset}
       sizes={signature
-        ? '(max-width: 716px) calc(100vw - 80px), (max-width: 900px) 636px, (max-width: 1320px) calc(100vw - 148px), 1172px'
+        ? '(max-width: 560px) 560px, (max-width: 716px) calc(100vw - 80px), (max-width: 900px) 636px, (max-width: 1320px) calc(100vw - 148px), 1172px'
         : '(max-width: 560px) 360px, (max-width: 900px) calc(100vw - 36px), (max-width: 1300px) 50vw, 430px'}
       width={tour.imageWidth}
       height={tour.imageHeight}
@@ -36,11 +36,6 @@ const imageSrcset = tour.imageSmall
     <p>{isPt ? tour.ptSummary : tour.summary}</p>
     {signature && (
       <div class="signature-pitch">
-        <p>
-          {isPt
-            ? 'Saia do caminho comum e aprenda a ler a floresta, montar acampamento e se orientar com confiança no coração da Amazônia. A expedição é privativa e adaptada ao seu ritmo — autêntica, desafiadora e sempre conduzida com cuidado.'
-            : 'Leave the ordinary trail behind and learn to read the forest, make camp and move confidently through the heart of the Amazon. Your private expedition is shaped around your pace—authentic, challenging and always guided with care.'}
-        </p>
         <ul>
           <li>{isPt ? 'Conduzida pessoalmente por Antonio' : 'Personally guided by Antonio'}</li>
           <li>{isPt ? 'Roteiro privativo criado para você' : 'A private route shaped around you'}</li>
